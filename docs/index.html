@@ -4,12 +4,17 @@
   ...
 </div>
 
+<h1>beBrEUser</h1>
+
+<div id="latest-release">
+  <p>Lade neueste Version...</p>
+</div>
+
 <script>
   const user = 'bastie';
   const repo = 'browser';
-  const apiUrl = 'https://github.com/${user}/${repo}/releases/latest';
+  const apiUrl = 'https://github.com' + user + '/' + repo + '/releases';
 
-  // Hilfsfunktion zur Umrechnung von Bytes in ein lesbares Format (KB, MB)
   function formatBytes(bytes) {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
@@ -21,40 +26,42 @@
   fetch(apiUrl)
     .then(response => {
       if (!response.ok) {
-        throw new Error('Kein Release gefunden oder API-Limit erreicht.');
+        throw new Error('HTTP-Fehler: ' + response.status);
       }
       return response.json();
     })
-    .then(data => {
+    .then(releases => {
+      if (!releases || releases.length === 0) {
+        throw new Error('Keine Releases gefunden.');
+      }
+
+      // Das neueste Release ist immer das erste Element (Index 0)
+      const data = releases[0];
       const container = document.getElementById('latest-release');
       let assetsHtml = '';
 
-      // Prüfen, ob Dateien angehängt sind
       if (data.assets && data.assets.length > 0) {
         assetsHtml = '<ul class="release-assets">';
         data.assets.forEach(asset => {
-          assetsHtml += `
-            <li>
-              <a href="${asset.browser_download_url}">${asset.name}</a> 
-              <span>(${formatBytes(asset.size)})</span>
-            </li>
-          `;
+          assetsHtml += '<li><a href="' + asset.browser_download_url + '">' + asset.name + '</a> <span>(' + formatBytes(asset.size) + ')</span></li>';
         });
         assetsHtml += '</ul>';
       } else {
         assetsHtml = '<p>Keine zusätzlichen Dateien angehängt.</p>';
       }
 
-      container.innerHTML = `
-        <h3>Aktuelle Version: ${data.tag_name}</h3>
-        <p><strong>${data.name || ''}</strong></p>
-        <h4>Downloads:</h4>
-        ${assetsHtml}
-        <p><small>Veröffentlicht am: ${new Date(data.published_at).toLocaleDateString('de-DE')} | <a href="${data.html_url}">Alle Details auf GitHub</a></small></p>
-      `;
+      const date = new Date(data.published_at).toLocaleDateString('de-DE');
+
+      container.innerHTML = 
+        '<h3>Aktuelle Version: ' + data.tag_name + '</h3>' +
+        '<p><strong>' + (data.name || '') + '</strong></p>' +
+        '<h4>Downloads:</h4>' +
+        assetsHtml +
+        '<p><small>Veröffentlicht am: ' + date + ' | <a href="' + data.html_url + '">Alle Details auf GitHub</a></small></p>';
     })
     .catch(error => {
+      console.error('Fehler:', error);
       document.getElementById('latest-release').innerHTML = 
-        `<p>Releases findest du direkt auf <a href="https://github.com/${user}/${repo}/releases">GitHub</a>.</p>`;
+        '<p>Releases findest du direkt auf <a href="https://github.com' + user + '/' + repo + '/releases">GitHub</a> (' + error.message + ').</p>';
     });
 </script>
