@@ -1,1 +1,60 @@
 <h1>beBrEUser</h1>
+
+<div id='latest-release'>
+  ...
+</div>
+
+<script>
+  const user = 'bastie';
+  const repo = 'browser';
+  const apiUrl = 'https://github.com/${user}/${repo}/releases/latest';
+
+  // Hilfsfunktion zur Umrechnung von Bytes in ein lesbares Format (KB, MB)
+  function formatBytes(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  fetch(apiUrl)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Kein Release gefunden oder API-Limit erreicht.');
+      }
+      return response.json();
+    })
+    .then(data => {
+      const container = document.getElementById('latest-release');
+      let assetsHtml = '';
+
+      // Prüfen, ob Dateien angehängt sind
+      if (data.assets && data.assets.length > 0) {
+        assetsHtml = '<ul class="release-assets">';
+        data.assets.forEach(asset => {
+          assetsHtml += `
+            <li>
+              <a href="${asset.browser_download_url}">${asset.name}</a> 
+              <span>(${formatBytes(asset.size)})</span>
+            </li>
+          `;
+        });
+        assetsHtml += '</ul>';
+      } else {
+        assetsHtml = '<p>Keine zusätzlichen Dateien angehängt.</p>';
+      }
+
+      container.innerHTML = `
+        <h3>Aktuelle Version: ${data.tag_name}</h3>
+        <p><strong>${data.name || ''}</strong></p>
+        <h4>Downloads:</h4>
+        ${assetsHtml}
+        <p><small>Veröffentlicht am: ${new Date(data.published_at).toLocaleDateString('de-DE')} | <a href="${data.html_url}">Alle Details auf GitHub</a></small></p>
+      `;
+    })
+    .catch(error => {
+      document.getElementById('latest-release').innerHTML = 
+        `<p>Releases findest du direkt auf <a href="https://github.com{user}/${repo}/releases">GitHub</a>.</p>`;
+    });
+</script>
