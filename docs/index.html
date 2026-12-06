@@ -6,8 +6,10 @@
 
 <script>
   const user = 'bastie';
-  const repo = 'browser';
-  const apiUrl = 'https://github.com' + '/' + user + '/' + repo + '/releases';
+  const repo = 'Browser'; // GitHub API ist case-insensitive, aber korrekt ist "Browser"
+  
+  // KORREKTUR 1: Offizielle GitHub REST API verwenden
+  const apiUrl = 'https://api.github.com/repos/' + user + '/' + repo + '/releases/latest';
 
   function formatBytes(bytes) {
     if (bytes === 0) return '0 Bytes';
@@ -24,19 +26,15 @@
       }
       return response.json();
     })
-    .then(releases => {
-      if (!releases || releases.length === 0) {
-        throw new Error('Keine Releases gefunden.');
-      }
-
-      const data = releases[0];
+    .then(data => { 
+      // KORREKTUR 2: Die API gibt bei "/releases/latest" direkt ein Objekt zurück (kein Array)
       const container = document.getElementById('latest-release');
       let assetsHtml = '';
 
       if (data.assets && data.assets.length > 0) {
         assetsHtml = '<ul class="release-assets">';
         data.assets.forEach(asset => {
-          assetsHtml += '<li><a href="' + asset.browser_download_url + '">' + asset.name + '</a> <span>(' + formatBytes(asset.size) + ')</span></li>';
+          assetsHtml += '<li><a href="' + asset.browser_download_url + '" target="_blank" rel="noopener">' + asset.name + '</a> <span>(' + formatBytes(asset.size) + ')</span></li>';
         });
         assetsHtml += '</ul>';
       } else {
@@ -50,11 +48,11 @@
         '<p><strong>' + (data.name || '') + '</strong></p>' +
         '<h4>Downloads:</h4>' +
         assetsHtml +
-        '<p><small>Veröffentlicht am: ' + date + ' | <a href="' + data.html_url + '">Alle Details auf GitHub</a></small></p>';
+        '<p><small>Veröffentlicht am: ' + date + ' | <a href="' + data.html_url + '" target="_blank" rel="noopener">Alle Details auf GitHub</a></small></p>';
     })
     .catch(error => {
       console.error('Fehler:', error);
       document.getElementById('latest-release').innerHTML = 
-        '<p>Releases findest du direkt auf <a href="https://github.com' + '/' + user + '/' + repo + '/releases">GitHub</a> (' + error.message + ').</p>';
+        '<p>Releases findest du direkt auf <a href="https://github.com/' + user + '/' + repo + '/releases" target="_blank" rel="noopener">GitHub</a> (' + error.message + ').</p>';
     });
 </script>
