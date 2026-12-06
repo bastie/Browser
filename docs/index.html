@@ -1,11 +1,5 @@
 <h1>beBrEUser</h1>
 
-<div id='latest-release'>
-  ...
-</div>
-
-<h1>beBrEUser</h1>
-
 <div id="latest-release">
   <p>Lade neueste Version...</p>
 </div>
@@ -35,7 +29,6 @@
         throw new Error('Keine Releases gefunden.');
       }
 
-      // Das neueste Release ist immer das erste Element (Index 0)
       const data = releases[0];
       const container = document.getElementById('latest-release');
       let assetsHtml = '';
