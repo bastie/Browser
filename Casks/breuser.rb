@@ -17,7 +17,7 @@ cask "breuser" do
 
   preflight do
     if MacOS.version < "27.2"
-      odie "#{token} benötigt mindestens macOS 27.2 (installiert ist #{MacOS.version})."
+      odie "#{token} looking for macOS 27.2 (installed #{MacOS.version})."
     end
   end
   
