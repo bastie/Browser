@@ -17,7 +17,7 @@ cask "breuser" do
 
   preflight_steps do
     if MacOS.version < "27.2"
-      raise "#{token} looking for macOS 27.2 (installed #{MacOS.version})."
+      Kernel.raise "#{token} looking for macOS 27.2 (installed #{MacOS.version})."
     end
   end
   
