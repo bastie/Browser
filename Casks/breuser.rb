@@ -15,12 +15,6 @@ cask "breuser" do
   depends_on arch: :arm64
   depends_on macos: :golden_gate
 
-  preflight_steps do
-    if MacOS.version < "27.2"
-      Kernel.raise "beBrEUser looking for macOS 27.2 (installed #{MacOS.version})."
-    end
-  end
-  
   app "beBrEUser.app"
 
   zap trash: [
