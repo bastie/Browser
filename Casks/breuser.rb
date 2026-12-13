@@ -15,7 +15,7 @@ cask "breuser" do
   depends_on arch: :arm64
   depends_on macos: :golden_gate
 
-  preflight do
+  preflight_steps do
     if MacOS.version < "27.2"
       odie "#{token} looking for macOS 27.2 (installed #{MacOS.version})."
     end
