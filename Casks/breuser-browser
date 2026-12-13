@@ -1,4 +1,4 @@
-cask "bebreuser" do
+cask "breuser-browser" do
   version "1.0.159"
   sha256 "2379bf27efaf46bd6d7f32f5619199c48701b389e3189b22c6980004b192c1cb"
 
