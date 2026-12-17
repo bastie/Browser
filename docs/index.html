@@ -7,7 +7,9 @@
 <script>
   const user = 'bastie';
   const repo = 'Browser';
-  const apiUrl = 'https://github.com' + user + '/' + repo + '/releases?per_page=100';
+  const apiBase = ['https:/', 'https://github.com', 'repos', user, repo, 'releases'].join('/');
+  const apiUrl = apiBase + '?per_page=100';
+  const githubWebUrl = ['https:/', 'github.com', user, repo, 'releases'].join('/');
 
   function formatBytes(bytes) {
     if (bytes === 0) return '0 Bytes';
@@ -110,6 +112,6 @@
     .catch(error => {
       console.error('Fehler:', error);
       document.getElementById('latest-release').innerHTML = 
-        '<p>Releases findest du direkt auf <a href="https://github.com' + user + '/' + repo + '/releases" target="_blank" rel="noopener">GitHub</a> (' + error.message + ').</p>';
+        '<p>Releases findest du direkt auf <a href="' + githubWebUrl + '" target="_blank" rel="noopener">GitHub</a> (' + error.message + ').</p>';
     });
 </script>
