@@ -7,7 +7,7 @@
 <script>
   const user = 'bastie';
   const repo = 'Browser';
-  const apiUrl = 'https://api.github.com/repos/' + user + '/' + repo + '/releases/latest';
+  const apiUrl = 'https://github.com' + user + '/' + repo + '/releases?per_page=100';
 
   function formatBytes(bytes) {
     if (bytes === 0) return '0 Bytes';
@@ -24,15 +24,33 @@
       }
       return response.json();
     })
-    .then(data => { 
+    .then(releases => {
       const container = document.getElementById('latest-release');
-      let assetsHtml = '';
-      let totalDownloads = 0;
 
-      if (data.assets && data.assets.length > 0) {
+      if (!releases || releases.length === 0) {
+        container.innerHTML = '<p>Noch keine Releases gefunden.</p>';
+        return;
+      }
+
+      // 1. Gesamtsumme über ALLE Releases berechnen
+      let allTimeDownloads = 0;
+      releases.forEach(release => {
+        if (release.assets) {
+          release.assets.forEach(asset => {
+            allTimeDownloads += asset.download_count;
+          });
+        }
+      });
+
+      // 2. Neuestes stabiles Release ermitteln
+      const latest = releases.find(r => !r.prerelease && !r.draft) || releases[0];
+      let assetsHtml = '';
+      let latestDownloads = 0;
+
+      if (latest.assets && latest.assets.length > 0) {
         assetsHtml = '<ul class="release-assets">';
-        data.assets.forEach(asset => {
-          totalDownloads += asset.download_count;
+        latest.assets.forEach(asset => {
+          latestDownloads += asset.download_count;
           assetsHtml += 
             '<li>' +
               '<a href="' + asset.browser_download_url + '" target="_blank" rel="noopener">' + asset.name + '</a> ' +
@@ -44,18 +62,54 @@
         assetsHtml = '<p>Keine zusätzlichen Dateien angehängt.</p>';
       }
 
-      const date = new Date(data.published_at).toLocaleDateString('de-DE');
+      // 3. Kompakte Auflistung der älteren Versionen erstellen
+      const olderReleases = releases.filter(r => r.id !== latest.id && !r.draft);
+      let olderHtml = '';
+
+      if (olderReleases.length > 0) {
+        olderHtml =
+          '<details style="margin-top: 1rem;">' +
+            '<summary style="cursor: pointer;"><strong>Ältere Versionen anzeigen (' + olderReleases.length + ')</strong></summary>' +
+            '<ul class="older-releases" style="margin-top: 0.5rem;">';
+
+        olderReleases.forEach(rel => {
+          const relDownloads = rel.assets
+            ? rel.assets.reduce((sum, a) => sum + a.download_count, 0)
+            : 0;
+          const relDate = new Date(rel.published_at).toLocaleDateString('de-DE');
+          const preBadge = rel.prerelease ? ' <em>(Pre-Release)</em>' : '';
+
+          olderHtml +=
+            '<li>' +
+              '<a href="' + rel.html_url + '" target="_blank" rel="noopener"><strong>' + rel.tag_name + '</strong></a>' +
+              preBadge +
+              ' – ' + relDate +
+              ' <span>(' + relDownloads.toLocaleString('de-DE') + ' Downloads)</span>' +
+            '</li>';
+        });
+
+        olderHtml += '</ul></details>';
+      }
+
+      const date = new Date(latest.published_at).toLocaleDateString('de-DE');
 
       container.innerHTML = 
-        '<h3>Aktuelle Version: ' + data.tag_name + '</h3>' +
-        '<p><strong>' + (data.name || '') + '</strong></p>' +
-        '<h4>Downloads (Gesamt: ' + totalDownloads.toLocaleString('de-DE') + '):</h4>' +
+        '<h3>Aktuelle Version: ' + latest.tag_name + '</h3>' +
+        '<p><strong>' + (latest.name || '') + '</strong></p>' +
+        '<h4>Downloads:</h4>' +
         assetsHtml +
-        '<p><small>Veröffentlicht am: ' + date + ' | <a href="' + data.html_url + '" target="_blank" rel="noopener">Alle Details auf GitHub</a></small></p>';
+        '<p>' +
+          '<small>' +
+            'Downloads dieser Version: ' + latestDownloads.toLocaleString('de-DE') + ' | ' +
+            '<strong>Alle Versionen gesamt: ' + allTimeDownloads.toLocaleString('de-DE') + '</strong><br>' +
+            'Veröffentlicht am: ' + date + ' | <a href="' + latest.html_url + '" target="_blank" rel="noopener">Alle Details auf GitHub</a>' +
+          '</small>' +
+        '</p>' +
+        olderHtml;
     })
     .catch(error => {
       console.error('Fehler:', error);
       document.getElementById('latest-release').innerHTML = 
-        '<p>Releases findest du direkt auf <a href="https://github.com/' + user + '/' + repo + '/releases" target="_blank" rel="noopener">GitHub</a> (' + error.message + ').</p>';
+        '<p>Releases findest du direkt auf <a href="https://github.com' + user + '/' + repo + '/releases" target="_blank" rel="noopener">GitHub</a> (' + error.message + ').</p>';
     });
 </script>
