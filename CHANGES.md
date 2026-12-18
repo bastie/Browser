@@ -157,6 +157,7 @@
 | 1.0.153 | F-40: Die Seite nimmt den Fokus nur bei Klicks auf freie Fläche (Klickfänger), nicht mehr bei jedem Klick; Formularfelder haben eine stabile Kennung (behalten den Fokus, wenn sich die Nummern der Einträge verschieben); eine unveränderte Seite wird nach einem Klick nicht neu gesetzt |
 | 1.0.154 | F-41: Links öffnen unter SwiftUI und Metal über denselben Treffertest (`tapCatcher`); SwiftUI-Links sind keine `Button`s mehr, bleiben für Bedienungshilfen Links; Zeiger wird über Links zur Hand (beide Renderer) |
 | 1.0.155 | ES-Module nach ECMA-262 16.2 (ADR-0022): `import`/`export` (alle Formen), lebende Bindungen, Namensräume, `export *` mit Mehrdeutigkeit, Kreise, Auswertung in Abhängigkeitsreihenfolge mit Fehlerfortpflanzung, `import.meta`, `import()` (auch in klassischen Skripten), `await` auf oberster Ebene; `<script type="module">` mit Laden des Graphen über Bitten, Richtlinien, bloße Namen scheitern; dazu private Namen (`#x`), Zahlen als Eigenschaftsnamen, `ReferenceError` bei Zuweisung an nicht Deklariertes im strengen Modus |
+| --- | --- |
 | 1.0.156 | Umgebung der Seite (ADR-0023, Speedometer-Bedarf Block 2): `console`, `performance` (User Timing), `requestAnimationFrame`, `setInterval`, `DOMException`, Ereignisarten mit Konstruktoren, `history.pushState`, Zwischenablage/Bildschirmsperre verweigert; DOM: Baumnavigation, `classList`, Fragmente, `template.content`, `cloneNode`, `matches`/`closest`/`contains`, `remove`/`before`/`after`/`replaceWith`/`append`/`prepend`/`replaceChildren`, `insertAdjacent*`, `getElementsByClassName`, `document.title`, `elementFromPoint`, Fokus; eingefügte Module laufen |
 | 1.0.157 | Block 1 Sprache (ADR-0024): Eigenschaftsmerkmale mit `defineProperty`/`freeze`/`seal`, `name`/`length` an Funktionen, Text- und Feldmethoden, `URL`, `URLSearchParams`, `Blob`; `indexOf`-Startindex und RegExp-Tag behoben |
 | 1.0.158 | `iframe` Schritt 1 (ADR-0025): `srcdoc` und `src` (neue Bittenart `frame`) als eigenes Dokument im beschnittenen Kasten 300 × 150, Stile getrennt |
@@ -228,7 +229,7 @@
 | 1.0.224 | HTTPS und Zertifikate: Rückfall auf HTTP mit „Nicht sicher“, Warnung mit „Trotzdem öffnen“ bei ungültigem Zertifikat (ADR-0040) |
 | 1.0.225 | HTML in `foreignObject` wird gezeichnet (ADR-0041); Sprungmarken wie `#top` (F-80) |
 | 1.0.226 | HSTS mit `includeSubDomains` (ADR-0040) |
-| 1.0.227 | Lieferungen gebündelt (ADR-0038, F-81); Ladezeit mit drei Nachkommastellen; „Debug“ in der Statuszeile |
+| 1.0.227 | Lieferungen gebündelt (ADR-0038, F-81) |
 | 1.0.228 | Symbolzeichen aus Seitenschriften bleiben (F-82); Markdown meldet keinen Skriptfehler (F-83) |
 | 1.0.229 | Metal schneidet Symbole nicht mehr ab (F-84); Stylesheets, Skripte und Schriften gleichzeitig (ADR-0038); `:hover` mit Maus (F-85) |
 | 1.0.230 | Animierte SVG laufen (ADR-0042); Umrisse und Sprungziele bleiben auf Seiten mit Zeichnungen (F-86) |
@@ -271,18 +272,18 @@
 | 1.0.267 | DOM: Schattenbaum-Kreise abgewiesen, keine falschen Änderungsmeldungen, SVG-Ausgabe ohne Rekursion; Tests von 10 auf 28 (F-125 bis F-127) |
 | 1.0.268 | Laufzeit für JavaScript in den Einstellungen wählbar (5 bis 60 Sekunden, ADR-0009) |
 | 1.0.269 | Klicks wirken in Rahmen; `onclick`-Attribute laufen (F-128, F-129) |
-| 1.0.270 | Debug-Build: Skriptfehler stehen im Systemprotokoll (Kategorie „ECMAScript“) statt in einer unsichtbaren Ausgabe |
-| 1.0.271 | Zentrale Fehlersuch-Ausgabe `DebugLog`; Syntaxfehler mit Quelltextstelle |
+| 1.0.270 | internal |
+| 1.0.271 | internal |
 | 1.0.272 | Gleiche Sprungmarke in inneren Funktionen ist erlaubt (F-130) |
 | 1.0.273 | Fehlende eingebaute Funktionen ergänzt, darunter `Reflect` und `String.fromCodePoint` (F-131) |
 | 1.0.274 | Rahmen: Rand abstellbar, unsichtbare zeigen nichts, `width`/`height` gelten (F-132) |
 | 1.0.275 | `MessagePort` zwischen Seite und Rahmen, `script.text`, Parserlücken (F-133 bis F-135) |
 | 1.0.276 | „Öffnen“ beginnt im Ordner der eingetippten Datei; nach Freigabe des Ordners lädt sie (F-136) |
-| 1.0.277 | Debug-Build: Bei einem fehlenden Namen stehen Dokument und Fundstellen im Protokoll |
-| 1.0.278 | `Array`, `Object`, `String`, `RegExp` näher am Standard (F-137, Test262 55,5 %); Debug-Build meldet fehlende Namen, abgefangene Engine-Fehler, nicht geladene Skripte und Rahmen |
+| 1.0.277 | internal |
+| 1.0.278 | `Array`, `Object`, `String`, `RegExp` näher am Standard (F-137, Test262 55,5 %) |
 | 1.0.279 | `Referer` nach W3C Referrer Policy, samt `Referrer-Policy` und `<meta name="referrer">` (F-138, ADR-0049) |
 | 1.0.280 | `noscript` ist bei JavaScript reiner Text; `arguments` spiegelt Parameter; `createContextualFragment`, `console.timeStamp` (F-139 bis F-141) |
-| 1.0.281 | `defineProperty` auf gespiegelten `arguments`; Debug-Build meldet, wo ein Rahmen im Dokument steht |
+| 1.0.281 | `defineProperty` auf gespiegelten `arguments` |
 | 1.0.282 | Iterator-Hilfsmethoden, `XMLSerializer`, Namensraum `Intl`; `arguments` mit `splice`/`unshift` (F-142 bis F-144) |
 | 1.0.283 | `overflow` an `html` und `body` gilt für das Fenster (F-145) |
 | 1.0.284 | `crypto.getRandomValues`/`randomUUID`, Ereignisklassen, `normalize`, `compareDocumentPosition` und weitere Standardfunktionen (F-146) |
@@ -291,13 +292,13 @@
 | 1.0.287 | `opacity` wirkt auch in der Zeile (F-152); Suchfeld bekommt am Mac den Fokus (F-150) |
 | 1.0.288 | Zeigerbewegung erreicht die Skripte, auch in Rahmen (F-153); Ziehen mit gedrückter Taste folgt |
 | 1.0.289 | Canvas: `drawImage`, `clip`, Verläufe, Strichmuster, `toBlob`; `crypto.subtle.digest`; ⇧⌘C als echtes Kürzel mit Rückmeldung (F-154 bis F-156) |
-| 1.0.290 | Zeitgeber mit Quelltext (F-157); Skript- und Zeitgeberlaufzeiten im Debug-Log |
+| 1.0.290 | Zeitgeber mit Quelltext (F-157) |
 | 1.0.291 | `Path2D`, `roundRect`, `arcTo`, `isPointInPath` (F-158); schnellere Stapelprüfung im Interpreter |
 | 1.0.292 | Ziehen: Zeigerereignisse, `setPointerCapture`, Drag-and-drop mit `DataTransfer` (F-159, Mac) |
 | 1.0.293 | `shift` deutlich schneller (F-161), macOS-Build repariert (F-160) |
 | 1.0.294 | Zeitgeber laufen in der App nach der Uhr, Intervalle enden nicht von selbst (F-162) |
 | 1.0.295 | Feldspeicher im Interpreter (F-163) |
-| 1.0.296 | `Worker` (blob:/data:), Zeitbudget je Zeitgeberrunde, weitere Elementklassen, bessere Debug-Meldungen (F-164 bis F-166) |
+| 1.0.296 | `Worker` (blob:/data:), Zeitbudget je Zeitgeberrunde, weitere Elementklassen (F-164 bis F-166) |
 | 1.0.297 | `:has()` und weitere Pseudoklassen, Ziffernstrenner, `String.anchor`, `Worker` aus dem Netz, `getClientRects`, `window.open` (F-167 bis F-171) |
 | 1.0.298 | Selektorlisten bis 2048 Teile, genauere Log-Meldung zu unlesbaren Selektoren (F-172) |
 | 1.0.299 | Fensterwerte (`innerHeight`, `scrollX/Y`, `scrollTo` …), eigene CSS-Eigenschaften in `element.style`, berechnetes `min-/max-width/height` (F-173, F-174) |
@@ -306,15 +307,178 @@
 | 1.0.302 | internal |
 | 1.0.303 | `BigInt`, `Intl` (Zahlen, Datum, Vergleich, Plural, Relativzeit, Listen, Locale), `document.implementation`, `DOMParser` mit Kopf und Rumpf (F-180 bis F-182) |
 | 1.0.304 | Reguläre Ausdrücke mit Gruppen (F-183) |
-| 1.0.305 | Debug-Meldung „Eigenschaft x von null oder undefined“ nennt den Namen im Skript, aus dem der leere Wert stammt (`← name`) |
-| 1.0.306 | Debug-Meldungen nennen die laufenden Funktionen des Skripts (` in a ← b`) und melden „Kein Konstruktor“, „Nicht iterierbar“ und „Prototyp von null“ mit Art des Werts |
+| 1.0.305 | internal |
+| 1.0.306 | internal |
 | 1.0.307 | Benannter Zugriff auf Formularfelder und Formulare (`form.q`, `form.elements.q`, `document.f`, `document.forms.f`) (F-184) |
 | 1.0.308 | Custom Elements: `new MeinElement()` für Klassen mit `extends HTMLElement`; Rückschau in regulären Ausdrücken `(?<=…)`/`(?<!…)` (F-185, F-186) |
-| 1.0.309 | Rückschau schaut nur so weit zurück, wie ihr Rumpf lang sein kann (F-187); Debug-Meldung „Zeitgrenze erreicht in a ← b“ nennt die laufenden Funktionen |
-| 1.0.310 | Debug-Meldungen: Gestalt eines unlesbaren `eval`-Textes (ohne Namen und Werte, `‹›` an der Fehlerstelle) und Art des Empfängers bei „gehört nicht zu diesem Objekt“ |
+| 1.0.309 | Rückschau schaut nur so weit zurück, wie ihr Rumpf lang sein kann (F-187) |
+| 1.0.310 | internal |
 | 1.0.311 | Losgelöste Dokumente (`createDocument`): `appendChild`, `insertBefore`, `removeChild`, `replaceChild`, Ereignislisten; `document.open()` leert das Dokument, `close()` liest das Geschriebene, `window.open()` (F-188, Acid3) |
 | 1.0.312 | `document.open()` leert das Dokument, `write()` danach ersetzt es als Ganzes (`close()` oder Skriptende); Abweichung aus 1.0.311 behoben (F-188) |
-| 1.0.313 | Debug-Meldung „Leer: Ergebnis von exec().1“ nennt die Funktion, deren Ergebnis leer war |
-| 1.0.314 | Fehlerhaftes Regex-Literal wirft einen fangbaren `SyntaxError` statt das Skript zu beenden (F-189, Acid3 Test 89); Debug-Log nennt die Namen der Statuszeile („Statuszeile: fehlende Funktion x“) |
-| 1.0.315 | Debug-Build: JavaScript-Laufzeit bis 300 s einstellbar (Release weiter bis 60 s); Debug-Meldungen „Leer: a.b(…).c“ und „Keine Funktion: … [M.apply]“ zeigen die Gestalt der Zugriffskette |
-| 1.0.316 | Debug-Build: Speichergrenze 512 MiB (Release 128 MiB); Meldung „Speichergrenze Datei:Zeile“ nennt die überschrittene Grenze; „Leer: S.match(…).1 [letzte erfolglose Suche: /…/ …]“ nennt Muster und Textlänge (nie den Text); Debug-Code in `evaluate` in eigene Funktionen ausgelagert (Stapelrahmen) |
+| 1.0.313 | internal |
+| 1.0.314 | Fehlerhaftes Regex-Literal wirft einen fangbaren `SyntaxError` statt das Skript zu beenden (F-189, Acid3 Test 89) |
+| 1.0.315 | internal |
+| 1.0.316 | internal |
+| --- | --- |
+| 1.0.317 | `XMLHttpRequest` und `fetch` mit `POST`, eigenen Kopfzeilen und `credentials: "omit"` zur eigenen Herkunft über HTTPS (F-191, ADR-0050) |
+| 1.0.318 | internal |
+| 1.0.319 | `navigator.language` und `navigator.languages` (erste bevorzugte Sprache und ihre Grundsprache) (F-192) |
+| 1.0.320 | internal |
+| 1.0.321 | internal |
+| 1.0.322 | internal |
+| 1.0.323 | `Date.prototype.toGMTString` (Anhang B); Captcha-Voraussetzungen gemessen und aufgeschrieben (F-193) |
+| 1.0.324 | ALTCHA-Widget (MIT) als Testdatei; `crypto.subtle` mit PBKDF2/HMAC auch im Arbeiter; Attribute als Zugriffsfunktionen an den Prototypen; `template.innerHTML`; Kommentare beim Parsen; Selektoren mit Kommentaren; `navigator.plugins` (Markdown) und `languages` (`de-DE`, `de`, `en`) (F-194 bis F-198) |
+| 1.0.325 | Arbeiter-Nachrichten kommen nur noch einmal an (F-200); Objekt-Spread über `Proxy` (F-201): das ALTCHA-Kästchen reagiert auf den Klick und beginnt die Prüfung |
+| 1.0.326 | ALTCHA löst die Aufgabe nach dem Klick auf das Kästchen und trägt sie ins Formular ein (F-202, F-203); WebSerial/WebUSB Prio 15, nativ-Umschalter vorgemerkt |
+| 1.0.327 | `nomodule`-Skripte laufen nicht mehr (F-204; browserinsight.net/plugin-check); Favoriten in Ordnern in der Prioliste |
+| 1.0.328 | `document.currentScript` (F-205: Next.js-Seiten wie browserinsight.net/plugin-check); keine Scheinmeldung „apply/call fehlt“ mehr (F-206) |
+| 1.0.329 | `Temporal` (ADR-0051): Duration, PlainDate/-Time/-DateTime/-YearMonth/-MonthDay, Instant, ZonedDateTime, Now; 99,6 % der Temporal-Prüfungen von Test262, insgesamt 57 → 67 %; dazu `new.target` und weitere Sprachteile (F-207…F-211) |
+| 1.0.330 | `Temporal` vollständig: alle 4 626 Prüfungen von `built-ins/Temporal` bestehen (ADR-0051); dazu `for-in` über das globale Objekt (F-212) und `BigInt64Array`/`BigUint64Array` (F-213) |
+| 1.0.331 | `RegExp` nach Standard (F-214…F-217: Symbol-Methoden, `\p{…}`, `v`, `d`, Schalter im Teil); CSS (Prio 06): `@layer`, `@supports`, `:has` mit mehreren Gliedern, `min-content`/`max-content`/`fit-content`, `aspect-ratio`, `text-overflow: ellipsis`, `clip-path: inset()`, `color-mix`/`hsl()`, `popover` (F-218…F-221); offen `@container`, `mask-image`, `::backdrop` |
+| 1.0.332 | `accesskey` und `accessKeyLabel` (F-222); Seitentext mit ⌘C kopieren (F-223); der Test262-Lauf lässt keinen Test mehr aus (`intl402`, `staging` und Module eingeschlossen), die Quote ist mit früheren Läufen nicht vergleichbar |
+| 1.0.333 | Text auf Seiten markieren und kopieren: Fokus bleibt auf der Seite, Markierung übersteht Neuanordnungen (F-224) |
+| 1.0.334 | Sprachkern: Destructuring holt Werte nur bei Bedarf, `yield*` in asynchronen Generatoren, Funktionsnamen, `return()` mit `finally`, `#!` und `#\u{…}` (F-225…F-229) |
+| 1.0.335 | Sprachkern: Parameterbindung in Generatoren, Objektmuster, `static name()`, `yield*`, strenger Modus in Klassen, `Symbol.toPrimitive` (F-230…F-235); Test262-Bericht gegliedert |
+| 1.0.336 | Sprachkern: `for … of` holt Werte einzeln, berechnete Namen in Mustern, `String`-Konstruktor, Konstanten, `await` in Modulen (F-236…F-240) |
+| 1.0.337 | `with` (F-241) |
+| 1.0.338 | Muster mit Vorgabewerten in Zuweisungen, `this` in statischen Feldern (F-242, F-243) |
+| 1.0.339 | Standardbibliothek ergänzt (F-244); Test262 läuft wie eine Seite mit Uhr |
+| 1.0.340 | Frühe Fehler nach Standard (F-245), Zuweisungen in `with`, private Methoden, `eval` in Vorgabewerten (F-246); fehlerhafte Skripte laufen jetzt wie in anderen Browsern gar nicht |
+| 1.0.341 | `using`, `import source`, `import defer`, statische Blöcke, `super` in Objektliteralen, Muster im `catch`, Ableiten eingebauter Klassen, Klassenfelder (F-247…F-268); Checkbox-Klick mit Webschriften, `testharness.js` läuft wieder, `document.currentScript` für nachgeladene Skripte, `relList` |
+| 1.0.342 | HTML-Tokenizer und Baumaufbau nach WHATWG neu (F-275, Prio 46); `innerHTML` und `insertAdjacentHTML` lesen im Kontext (html5lib 72 % → 98,5 %) |
+| 1.0.343 | Ein gemeinsames Layout für Darstellung, Zeigerbewegung, Klicks und Maße (F-277) |
+| 1.0.344 | Negatives `length` gilt als 0, kein falscher Abbruch an der Speichergrenze (F-278) |
+| 1.0.345 | Zeitgrenzen bis zur Geschwindigkeitsoptimierung angehoben: JavaScript 30 s (vorher 5), je Schritt 120 s (vorher 30) |
+| 1.0.346 | `innerHTML` an `html` legt `head` und `body` an (F-279); jede Bedingung der HTML5-Prüfungen als eigener Testfall |
+| 1.0.347 | `content: ''` erzeugt Pseudoelemente (F-280) |
+| 1.0.348 | `Reflect.set` auf Modul-Namensräumen meldet `false` (F-281) |
+| 1.0.349 | Standort für Websites mit Nachfrage je Website, ungefähr (Raster), genau oder fester Ort (ADR-0053) |
+| 1.0.350 | Feste Orte für den Standort: die Hauptstädte aller 27 EU-Länder |
+| 1.0.351 | Mehrere Realms, Schritt 1: Zustand je globaler Umgebung gebündelt (ADR-0054) |
+| 1.0.352 | Schritt 2: zweiter Realm im Interpreter, `Symbol.for` gemeinsam, `$262.createRealm` in Test262 (43.728 von 53.832) |
+| 1.0.353 | Mehrere Realms, Schritt 3a: Realm als eigene Sicht mit eigener Umgebung und eigenen Modulen (Test262 43.756 von 53.832) |
+| 1.0.354 | F-282: Sandbox gilt auch für Rahmen mit `src` |
+| 1.0.355 | F-283: Sandbox ohne `allow-same-origin` sperrt `contentDocument` |
+| 1.0.356 | Mehrere Realms, Schritt 3b: Rahmen gleicher Herkunft laufen im Interpreter der Seite; `contentWindow`, `parent` und `top` sind die echten Fenster |
+| 1.0.357 | F-284: Höchstzahl der Realms hält die Seite nicht mehr an |
+| 1.0.358 | F-285: Eigenschaftszugriffe bleiben bei vielen Realms schnell |
+| 1.0.359 | Mehrere Realms, Schritt 3c: ein leeres `iframe` hat sofort sein Fenster mit eigenen eingebauten Objekten |
+| 1.0.360 | F-286: lange `else if`-Ketten laufen (ADR-0058) |
+| 1.0.361 | F-287: lange `?:`-Ketten laufen |
+| 1.0.362 | F-290: zu tiefe Rekursion ist ein abfangbarer `RangeError` |
+| 1.0.363 | F-276: Verarbeitungsanweisungen als eigener Knoten (html5lib 9.017 von 9.023) |
+| 1.0.364 | F-291: `frameset` neben `template` wie im Standard |
+| 1.0.365 | F-292: `selectedcontent` zeigt den gewählten Eintrag |
+| 1.0.366 | F-293: Anpassung verworfen durch 1.0.373 |
+| 1.0.367 | F-294: `data:`-Adressen nachsichtig dekodieren |
+| 1.0.368 | F-295: `getBoundingClientRect` berücksichtigt `transform` |
+| 1.0.369 | F-296: `offsetParent`, `offsetTop` und `offsetLeft` nach Standard |
+| 1.0.370 | F-297: `clientWidth`/`clientHeight` der Wurzel nennen das Fenster |
+| 1.0.371 | F-299: Durchstreichen und Unterstreichen für `del`, `s`, `strike`, `ins`, `u` |
+| 1.0.372 | F-300: `fieldset` und `legend` |
+| 1.0.373 | `<?…>` auch in `innerHTML` nach WHATWG; html5test.co bewertet das veraltet (3 Punkte fehlen bewusst) |
+| 1.0.374 | F-301: CSS Grid Level 1 (Platzierung, Spurgrößen, Ausrichtung) statt Blocklayout |
+| 1.0.375 | F-302: Stylesheets in `CDATA`-Abschnitten von XHTML gelten |
+| 1.0.376 | F-303: `JSON.parse` und `JSON.stringify` ohne Rekursion und ohne die Grenze von 400 Ebenen |
+| 1.0.377 | F-304: Stilberechnung ohne Rekursion |
+| 1.0.378 | F-305: Kastenbau ohne Rekursion; Grid-Angaben ausgelagert (kleinerer Stil) |
+| 1.0.379 | Baumdurchläufe (Rahmen, Quellen, Formulare, Textblöcke, Übergänge, Schriften, SVG-Treffer) ohne Rekursion |
+| 1.0.380 | F-306: Tor bindet das TLS-Zertifikat an die Relay-Identität; kein ungeprüfter Handshake mehr |
+| 1.0.381 | F-307: Tor prüft Signaturen der Verzeichnis-Autoritäten, Gültigkeit und Relay-Beschreibungen |
+| 1.0.382 | F-308: logische CSS-Eigenschaften (`margin-block`, `padding-inline` und so weiter) |
+| 1.0.383 | F-309: `display: contents` |
+| 1.0.384 | Einstellungsreiter „Tor“ für Very Private Tabs (noch ohne Tabs) |
+| 1.0.385 | F-310: Tor-Circuit mit einem Leser, fester Sendereihenfolge, Flusskontrolle und Zeitgrenzen |
+| 1.0.386 | F-311: Tor-Anfragen maskiert; keine Uhrzeit im Handshake; Lesefehler ist nicht das Ende |
+| 1.0.387 | Tor: Regeln zur Wegwahl (Netz, Familie, Exit-Ports) |
+| 1.0.388 | Private Tabs; ⌘-, ⌘⌥- und ⌘⌥⌃-Klick auf Links; Einstellungsreiter „Privat“ |
+| 1.0.389 | Die App nennt das Tor-Netz nicht beim Namen, bis das Tor-Projekt es erlaubt (Reiter „Very Private“) |
+| 1.0.390 | ⌘T, ⌘⌥T, ⌘⌃T und Menüeinträge für neue Tabs |
+| 1.0.391 | Medienabfragen nach Level 4 mit den Werten des Geräts (Größe, Ausrichtung, Zeiger, Farbschema, Bewegung, Kontrast) |
+| 1.0.392 | Layout ohne wachsenden Aufrufstapel; verschachtelte Flex-, Raster- und Tabellenkästen mit linearem Aufwand |
+| 1.0.393 | Lage- und Bewegungssensoren für Websites (`DeviceOrientationEvent`, `DeviceMotionEvent`) |
+| 1.0.394 | Scrolltasten nach dem Apple-Standard (Pfeile, Leertaste, ⌥↑/↓, Bild↑/↓, ⌘↑/↓, Pos1/Ende) |
+| 1.0.395 | `element.attributes` ist eine `NamedNodeMap` (`getNamedItem` u. a.), `Attr.value` schreibt, `createAttribute` |
+| 1.0.396 | Eigene Threads für Skripte laufen mit der Dringlichkeit des Aufrufers (keine Prioritätsumkehr) |
+| 1.0.397 | Einstellungsreiter „Tastatur“: Tabelle aller Tastaturkürzel (noch nicht änderbar) |
+| 1.0.398 | Von Skripten eingefügte Stylesheets werden geladen und mit `load` oder `error` gemeldet |
+| 1.0.399 | Kombinatoren in `:is()`, `:where()`, `:not()`; Selektoren, `@`-Regeln und `@supports` ohne Rekursion |
+| 1.0.400 | Netzweg für Video und Ton: eigene Art mit Bytebereichen, geprüfte Typen und Dateianfänge (noch ohne Wiedergabe) |
+| 1.0.401 | `<video>` und `<audio>` als Kästen der Seite mit Quellenwahl, `canPlayType` und `media-src` |
+| 1.0.402 | Abspielen mit den Bedienelementen des Systems, nur nach Klick und nach eigener Nachladeregel „Video und Ton“ |
+| 1.0.403 | Von Skripten gesetzte Quellen an `video` und `audio` und Prozentmaße wirken (media.ccc.de) |
+| 1.0.404 | BrEUser not found |
+| 1.0.405 | `getComputedStyle` liefert `width` und `height` in benutzten Pixeln; Player über Deckschichten der Seite |
+| 1.0.406 | Schwimmende und positionierte Formulare nehmen der Seite nicht mehr die Zeichenliste; `source.src` gespiegelt |
+| 1.0.407 | Player mit sichtbarem Platzhalter, über allen Seitenstreifen; läuft beim Rollen weiter |
+| 1.0.408 | Gescheiterte Wiedergabe nennt Grund und Server |
+| 1.0.409 | Wiedergabe wiederholt gescheiterte Stücke, „Erneut versuchen“ im Kasten |
+| 1.0.410 | Absturz beim Abspielen im Release-Programm behoben: AVKit wird fest eingebunden |
+| 1.0.411 | `video` und `audio` für Skripte: `play()`, `pause()`, `currentTime`, `volume`, `muted`, `playbackRate`, Zustand und Ereignisse, `new Audio()`; die App meldet den Zustand zurück |
+| 1.0.412 | Autoplay nach Einstellung Nie/Fragen/Immer (Voreinstellung „Fragen“), stumme Medien eigens, private Tabs nie |
+| 1.0.413 | `poster` und Untertitel (`track`, WebVTT) mit Menü im Player |
+| 1.0.414 | Vollbild für `video` (`requestFullscreen()`, `fullscreenElement`, Knopf im Player, Esc) |
+| 1.0.415 | Fullscreen API für jedes Element (`requestFullscreen()`, `exitFullscreen()`, `fullscreenElement`, `:fullscreen`, Ereignisse); Esc und Fenster-Vollbild; ersetzt das Vollbild nur für `video` |
+| 1.0.416 | CSS `@property`: Anfangswert, `inherits`, Art und Berechnung angemeldeter Eigenschaften (CSS Properties and Values 1) |
+| 1.0.417 | CSS `box-shadow` innen und außen mit mehreren Schatten, `outline`, einzelne und elliptische Eckenradien |
+| 1.0.418 | CSS-Verläufe `linear-`, `radial-`, `conic-gradient` samt `repeating-`, Stopps, Übergangspunkte, Kacheln |
+| 1.0.419 | CSS-Text: `letter-spacing`, `text-transform`, `overflow-wrap`, `word-break`, `text-decoration-color` |
+| 1.0.420 | CSS `pointer-events: none` für Treffer der Skripte; `cursor`, `user-select`, `appearance` werden berechnet, wirken noch nicht |
+| 1.0.421 | Warnungen im Build beseitigt (zwei Importe, schwacher Rückruf, drei Tests) |
+| 1.0.422 | CSS `display: flow-root`, `grid-column-gap` und `grid-row-gap`; `overflow` bildet einen eigenen Formatierungskontext und schließt schwebende Kinder ein (F-328) |
+| 1.0.423 | Prioritätsumkehr bei Bildern: ImageIO nur über eine Warteschlange mit fester Dringlichkeit (F-329) |
+| 1.0.424 | Spuren an `video` und `audio`: `textTracks`, `audioTracks`, `videoTracks`, `addTextTrack()`, `TextTrack`, `VTTCue`, `HTMLTrackElement.track`, `cuechange`; die App meldet Ton- und Videospuren und geladene Untertitel und führt den Wechsel aus (html5test.co: Subtitles, Audio track selection, Video track selection) |
+| 1.0.425 | Kommentare gehören zum DOM der Seite (`previousSibling`, `childNodes`, React-Suspense) |
+| 1.0.426 | CSS `list-style-type` (Zählweisen `decimal`, `lower-roman`, `upper-alpha` …, eigene Zeichenkette), `list-style-position: inside`, `<li value>`; Zählweisen als `CounterStyle` |
+| 1.0.427 | Iteration statt Rekursion (ADR-0058): DOM-Speicher, `dir=auto`, HTML-Ausgabe von Markdown, Rahmenzählung und Schattenstile ohne Rekursion |
+| 1.0.428 | `CustomEvent.initCustomEvent` (F-331) |
+| 1.0.429 | Mengenbudget der Skripte 40 MiB statt 5 MiB (F-332) |
+| 1.0.430 | CSS-Zähler: `counter-reset`, `counter-increment`, `counter-set`, `counter()`, `counters()` samt `list-item`; Ersatztext nach `/` in `content` |
+| 1.0.431 | Selektoren `:dir()` und `:-webkit-autofill`/`:autofill` |
+| 1.0.432 | `wpt`: `testharness.js`-Tests laufen im Sandbox-Prüfstand (`Skripte/wptHarness.zsh`) |
+| 1.0.433 | `document.visibilityState`, `document.hidden` und `visibilitychange`: Die App meldet, ob ein Tab zu sehen ist |
+| 1.0.434 | CSS `inherit`, `initial`, `unset`, `revert` für alle ausgewerteten Eigenschaften, dazu `all` |
+| 1.0.435 | CSS `text-indent` samt `hanging` und `each-line` |
+| 1.0.436 | CSS `content-visibility: hidden` und `contain-intrinsic-size` |
+| 1.0.437 | CSS `text-shadow`, auch weichgezeichnet (Metal und SwiftUI) |
+| 1.0.438 | CSS Ankerpositionierung: `anchor-name`, `position-anchor`, `anchor()`, `anchor-size()`, `position-area`, `position-try-fallbacks`, `@position-try`, `position-visibility`, impliziter Anker am `popover` |
+| 1.0.439 | Selektoren und DOM-Suchen vergleichen Codepunkt für Codepunkt (F-333) |
+| 1.0.440 | `Object(1n)` und `this` eines BigInt sind Objekte (F-334) |
+| 1.0.441 | `Reflect.construct(Boolean, …)` baut eine Objektform mit dem richtigen Prototyp (F-335) |
+| 1.0.442 | Iteration statt Rekursion (ADR-0058, Stufe 3): Aufrufe zwischen Skriptfunktionen belegen keinen Programmstapel mehr |
+| 1.0.443 | Markdown: tief verschachtelte Dokumente werden ohne Rekursion freigegeben (F-336) |
+| 1.0.444 | Zahlen an das DOM werden wie `String(zahl)` geschrieben (F-337) |
+| 1.0.445 | WebDriver (ADR-0071), Schritte 1 und 2: eigenes Automationsfenster, Einstellungsreiter „Automation“, Lauschadressen konfigurierbar, MDM-Vorgaben, `navigator.webdriver` |
+| 1.0.446 | WebDriver (ADR-0071), Schritt 3: Elemente suchen und lesen |
+| 1.0.447 | `a.href`, `area.href`, `link.href` und `base.href` sind vollständige Adressen (F-338) |
+| 1.0.448 | XPath (ADR-0072): `document.evaluate`, `createExpression`, `XPathResult` und WebDriver-Suche per `xpath` |
+| 1.0.449 | Elemente sind über `id` und `name` als globale Namen erreichbar (F-339) |
+| 1.0.450 | Benannter Zugriff am Fenster und XPath im DOM nach Standard (F-340, F-341) |
+| 1.0.451 | Weiterleitungen durch Zeitgeber und andere Antworten der Seite werden befolgt (F-342) |
+| 1.0.452 | `JSON.rawJSON` und `JSON.isRawJSON` (ES2026) |
+| 1.0.453 | Gesperrte Skriptanfragen sind Netzfehler statt Ausnahmen (F-343) |
+| 1.0.460 | WebDriver: Bildschirmfoto der Seite und eines Elements |
+| 1.0.461 | Bildschirmaufnahme `getDisplayMedia` (ADR-0073), macOS |
+| 1.0.462 | Benannte Funktionsausdrücke kennen ihren Namen auch bei äußerer Namensgleichheit (F-344) |
+| 1.0.463 | Canvas: `drawFocusIfNeeded` zeichnet den Fokusring |
+| 1.0.464 | MDM: erlaubte Rechner und IP-Bereiche (`network.allowedHosts`, `network.allowedAddresses`) |
+| 1.0.465 | WebDriver: Skript ausführen, synchron und asynchron (ADR-0071, Schritt 4) |
+| 1.0.466 | WebDriver: Klicken, Tippen, Leeren, `Actions` mit `isTrusted`-Ereignissen (ADR-0071, Schritt 5) |
+| 1.0.467 | Ereignisse aus Eingaben von Hand (`input`, `change`, `submit`, Tasten, Fokus) sind `isTrusted` (F-347) |
+| 1.0.468 | Eingebaute Objekte nennen ihre Art (`Uint8Array`, `Map`, `Promise` …) (F-348) |
+| 1.0.469 | Schaltflächen in Rahmen werden gezeigt und lassen sich drücken (F-350) |
+| 1.0.470 | `iframe` mit Höhe in Prozent; damit erscheint der Zustimmungs-Dialog von golem.de in der Probe (F-351, F-346) |
+| 1.0.471 | Schaltflächen folgen `width`, `height` und `padding` (F-352) |
+| 1.0.472 | `document.open`, `write`, `close` an leeren Rahmen und erzeugten Dokumenten (F-353) |
+| 1.0.473 | Schaltflächen zeigen die Farben der Seite (F-354) |
+| 1.0.474 | Ereignis-Eigenschaften `onclick` usw. vorhanden; der Zustimmungs-Knopf von golem.de reagiert (F-356) |
+| 1.0.475 | CORS: `fetch` und `XMLHttpRequest` zu fremder Herkunft mit Vorabfrage, auch `PUT`, `PATCH`, `DELETE`, `HEAD` (ADR-0050, Stufe 2; F-357) |
+| 1.0.476 | Streams: `ReadableStream`, `WritableStream`, `TransformStream` (F-358, ADR-0075) |
+| 1.0.477 | `src` ist die vollständige Adresse (F-359) |
+| 1.0.478 | Plattformentscheidungen für Bildschirmaufnahme und WebDriver liegen in der App (F-360) |
+| 1.0.479 | `performance.now()` läuft mit der wirklichen Zeit (F-361) |
+| 1.0.480 | WebDriver: eigene Cookies je Sitzung samt Cookie-Befehlen (ADR-0071) |
+| 1.0.481 | WebDriver: Frames wählen |
+| 1.0.482 | WebDriver ruft den eigenen Rechner auch per `http` auf (F-362) |
+| 1.0.483 | `POST` aus Rahmen bleibt `POST` (F-363) |
+| --- | --- |
