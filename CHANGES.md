@@ -482,3 +482,510 @@
 | 1.0.482 | WebDriver ruft den eigenen Rechner auch per `http` auf (F-362) |
 | 1.0.483 | `POST` aus Rahmen bleibt `POST` (F-363) |
 | --- | --- |
+| 1.0.484 | internal |
+| 1.0.485 | internal |
+| 1.0.486 | Abrufe bei Mausbewegung, Taste und Übergang werden geholt (F-364) |
+| 1.0.487 | `push` an Feldartigem mit großer `length` (F-365) |
+| 1.0.488 | Zerlegung mit Vorgabe (F-366), Navigationseintrag (F-367) |
+| 1.0.489 | internal |
+| 1.0.490 | Vorlagentexte in Vorgabewerten von Pfeilparametern (F-368) |
+| 1.0.491 | Große `innerHTML`/`outerHTML` lesen (F-369) |
+| 1.0.492 | Markdown vertauschte Reihenfolge von direkt angrenzenden ul-ol Listen behoben |
+| 1.0.493 | Float-Überlagerung (F-370); Flex: `order`, `align-self`, `*-reverse`, `wrap-reverse`, Min/Max-Verteilung, Spaltenmodus; `picture` sieht Farbschema/Auflösung |
+| 1.0.494 | Listen und Tabellen vollständig: HTML (`type`, `border`/`frame`/`rules`), CSS (`::marker`, `list-style-image`, `@counter-style`, alle vordefinierten Zählweisen außer den formalen CJK, `visibility: collapse`, `list-item`), ECMAScript-Schnittstellen (F-371 bis F-379) |
+| 1.0.495 | i18n (ADR-0077) |
+| 1.0.496 | `@counter-style` mit Groß-/Kleinschreibung, formale CJK-/`ethiopic-numeric`-Zählweisen, `symbols()`, `speak-as`, Bildmarke mit Rückfall, bekannte Lücken als Tests (`KnownGapTests`) |
+| 1.0.497 | JavaScript-Konsole, Menü „Entwickler“ (ADR-0079) |
+| 1.0.498 | WebDriver: Meldungsfenster (ADR-0080), Fähigkeiten, Fenster-Rechteck, Rolle und Bezeichnung, Stift, Berührung, Rollrad, Elementbild im Frame; `a.click()` folgt Links; `getComputedStyle` mit Abständen und Rahmen (F-385 bis F-388) |
+| 1.0.499 | internal |
+| 1.0.500 | Einstellungen mit Seitenleiste statt Reiterleiste: Bereich „Entwickler“ erreichbar, kein Bereich rutscht mehr hinter einen Überlauf-Knopf (F-389) |
+| 1.0.501 | BrEUser not implemented |
+| 1.0.502 | `crypto.subtle` vollständiger: AES-GCM/CBC/CTR, HKDF, `deriveKey`, `jwk`/`spki`/`pkcs8`, ECDSA, ECDH (P-256/384/521), `wrapKey`; Arbeiter mit `atob`/`btoa` |
+| 1.0.503 | DOM mit Namensräumen am Element (`Element.namespace`, ADR-0081): Parser, `createElementNS`, `cloneNode`, `tagName` nach Standard; Grundlage für MathML (F-391) |
+| 1.0.504 | internal |
+| 1.0.505 | Ladezeit: Textsuche auf den Bytes (`ByteScan`) statt Foundation in Selektorvergleich, `@font-face`, Zeichnungen, `@keyframes` |
+| 1.0.506 | Ladezeit: Vorauswahl der Regeln auch für `::before`/`::after`; Ketten aus lauter Nachfahren oder Kindern ohne Stapel abgleichen |
+| 1.0.507 | Ladezeit: zerlegte Stylesheets im Zwischenspeicher (`SheetCache`, begrenzt, nur Arbeitsspeicher) |
+| 1.0.508 | Ladezeit: Stilauflösung verteilt unabhängige Teilbäume auf bis zu 8 Kerne (P-32, ADR-0038), `url(` in Stylesheets auf den Bytes gesucht |
+| 1.0.509 | Skripte: `matches`/`closest`/`querySelector` bauen den Wertbaum nur bei geänderter Seite und prüfen nur das eine Element; Variablentabelle im Interpreter |
+| 1.0.510 | Neurechenwege Stufe 1: Nachladungen werden still angenommen (`deliverQuietly`/`accepted`) und die Seite einmal am Ende dargestellt (`render`) |
+| 1.0.511 | Selektoren: Vorabschluss am letzten Glied (Name, id, Klassen) und `isSVG` entlang der Kette statt je Glied neu (F-394); Tastaturkürzel ⌥⌘J/⌥⌘K in der Tabelle (F-393) |
+| 1.0.512 | Neurechenwege Stufe 2: Darstellung und Skriptabfragen (`getBoundingClientRect` u. a.) teilen das Ergebnis der Stilauswertung (`ResolvedStyleCache`), solange Baum, Quellen, Breite und Zustände gleich sind; |
+| 1.0.513 | Lücken: `classList`, `style` und `input.files` sind iterierbar, `classList[0]`, `style.length`/`item()`, `DOMTokenList.keys/values/entries` (F-395) |
+| 1.0.514 | Eigene Elemente: `new.target`/`super()` beim Hochstufen, `importNode`/`cloneNode`, `ElementInternals` (F-397); `super()` ist der Wert von `this` (F-396); neue Schnittstellen `AbortSignal.timeout/any`, `navigator.hardwareConcurrency/onLine/maxTouchPoints/storage`, `visualViewport`, `Element.scrollTo`, `checkVisibility`, `document.fonts`/`FontFace`, `Notification`, `ClipboardItem`, `startViewTransition`, `execCommand` (`WebPlatformTests`) |
+| 1.0.515 | Popover API vollständig (F-400: Stapel, Klick daneben, `Esc`, `popovertarget`, `ToggleEvent`, oberste Ebene, mittig); `Uint8Array` Hex und Base64 (F-398); Feldmethoden bis 2 Mio. Elemente (F-399, G-006) |
+| 1.0.516 | Web Animations: `Element.animate`, `Animation` (Zeitmodell, `ready`/`finished`, `finish`/`cancel`-Ereignisse), `KeyframeEffect`, Zeitfunktionen, `DocumentTimeline`, `getAnimations`, `commitStyles` (F-401) |
+| 1.0.517 | Gespiegelte Attribute von `meta`, `link`, `script`, `style`, `img`, `area`, `object`, `output` u. a. (`ScriptEnvironment+Standards`), `map.areas`, `label.form`, `outerText`, `enterKeyHint` (F-403) |
+| 1.0.518 | Speicherbereinigung (ADR-0076, Schritt 2 und 3): Mark-and-Sweep zwischen zwei Aufgaben, alle Wurzeln und rund 30 Tabellen je Griff; Testmodus `BREUSER_SAMMELN_IMMER` (F-404, G-014) |
+| 1.0.519 | `navigator` im Gecko-Modus nach HTML 8.10.1.1 |
+| 1.0.520 | WebSocket (ADR-0082): `wss:` über den Netzwerkprozess (`SocketTask`, `SocketHub`), Regel „Daten für Skripte“, Grenzen, Abholung per `tick`; `Blob` mit `ArrayBuffer`-Teilen, `arrayBuffer()` und `bytes()` (F-406) |
+| 1.0.521 | Very Private Tabs (ADR-0084): Tab-Art mit festen Regeln aus den Einstellungen, alle Aufträge nur über den anonymen Weg (`AnonymousRoutes`), ohne Weg „keine anonyme Verbindung“ statt eines Direktabrufs |
+| 1.0.522 | `Intl.RelativeTimeFormat.formatToParts`, `Intl.ListFormat.formatToParts`, `Intl.supportedValuesOf`, `Intl.DateTimeFormat.formatRange`/`formatRangeToParts` (F-408) |
+| 1.0.523 | XMLHttpRequest: alle Antworttypen (`arraybuffer`, `blob`, `document`, `json`) mit den echten Bytes der Antwort, `responseXML`, `upload`, `overrideMimeType`, ProgressEvents; `fetch` liefert `arrayBuffer()`/`blob()` ohne Textumweg; `DOMParser`/`responseType = 'document'` mit `title` (F-409) |
+| 1.0.524 | `array.length` bis 2³² − 1 ohne Grenze |
+| 1.0.525 | Resource Hints (ADR-0085): `preload`/`modulepreload` (gleiche Regeln, kein doppelter Abruf, `load`/`error` und `onload`-Attribut am `link`), `prefetch`, `dns-prefetch`/`preconnect`; `relList.supports` meldet nur Ausgewertetes (F-411) |
+| 1.0.526 | `'name' in fn` und `'length' in fn` sind wahr (GSAP `registerPlugin` schrieb sonst auf die nur lesbare Eigenschaft `name` |
+| 1.0.527 | `Error.prototype.stack` (React beschreibt Fehler mit `new Error().stack.trim()`; ohne Wert warf die Fehlerbehandlung selbst) (F-413) |
+| 1.0.528 | CSS: `position: sticky` als eigener Wert (im Fluss, Abstände verschieben nicht), `white-space` als Kurzform von `white-space-collapse`/`text-wrap-mode`, `text-wrap: nowrap`, `background-clip` für die Hintergrundfarbe; `mask`-Familie, `backdrop-filter`, `background-attachment/-origin`, `shape-outside`, `zoom`, `word-spacing`, `line-break`, `resize`, `will-change`, `backface-visibility`, `text-size-adjust` im berechneten Stil und in `getComputedStyle` (F-414 bis F-417) |
+| 1.0.529 | JavaScript-Konsole übergeht die Content-Security-Policy der Seite für eigene Eingaben (wie die Entwicklerwerkzeuge anderer Browser; nur diese Eingabe, Skripte der Seite bleiben gesperrt); MDM-Schlüssel `developer.consoleBypassesCSP` verbietet es (ADR-0079, F-418) |
+| 1.0.530 | `delete a?.b?.c` und `delete a?.[k]?.[m]` liefern `true`, wenn die Kette kurzschließt, statt zu werfen |
+| 1.0.531 | Leistung: Zuhörer je Ziel statt einer Liste für die ganze Seite, `getElementById` bricht beim ersten Treffer ab, `form.elements` durchsucht nur das Formular (und das Dokument nur bei `form="id"` von außen), `getElementsByClassName` über den Selektor |
+| 1.0.532 | Leistung: `window.<name>` über einen Index aus `id` und `name` (bis zur nächsten Änderung am Baum) statt einer Suche im ganzen Dokument je Zugriff; `documentBase` gemerkt und nach dem ersten `base` mit `href` |
+| 1.0.533 | internal |
+| 1.0.534 | `EventSource` (Server-sent events, ADR-0087, Prio 65): `text/event-stream` als dauerhaftes `GET` über den Netzwerkprozess (`SocketRequest.stream`, Antwort in Stücken, UTF-8 über Stückgrenzen), Zerlegung in Zeilen und Felder (`event`, `data`, `id`, `retry`), `Last-Event-ID`, Wiederverbinden; Regeln wie WebSocket (nur `https:`, Erlaubnis „Daten für Skripte“) und CORS; `EventSourceTests` (9 Tests gegen einen örtlichen Server) |
+| 1.0.535 | Ein `/` hinter `yield` im Generator beginnt einen regulären Ausdruck (`yield/[^<>]+/g`), nicht eine Division (Tailwind-CDN brach mit `SyntaxError` ab) |
+| 1.0.536 | Grenze für eingefügtes HTML (`innerHTML`) von 256 KiB auf 1 MiB, Summe je Seite von 1 MiB auf 8 MiB angehoben wg. mal wieder viel zu großen JavaScripten die das Netz belasten |
+| 1.0.537 | Auszug aus Mono-Repo |
+| 1.0.538 | `word-spacing` wirkt in der Zeile: Messen (Core Text und fester Messer), Umbruch und Zeichnen (SwiftUI und Core Text) rechnen den Abstand nach jedem Leerzeichen mit (`DisplayFont.wordSpacing`) |
+| 1.0.539 | `background-clip: padding-box` und `content-box` beschneiden auch Hintergrundbilder und Verläufe (je Schicht), nicht nur die Hintergrundfarbe |
+| 1.0.540 | `translate`, `rotate` und `scale` als eigene Eigenschaften (CSS Transforms 2): wirken vor `transform`, `getComputedStyle`, `@supports`, `style.scale = …` |
+| 1.0.541 | `object-fit` (`fill`, `contain`, `cover`, `none`, `scale-down`) und `object-position` für Bilder; was über die Box hinausragt, wird beschnitten |
+| 1.0.542 | `@container` mit `container-type`, `container-name` und `container` (CSS Containment 3): Die Bedingung gilt am nächsten passenden Vorfahren mit den Maßen seiner Inhaltsfläche aus der Darstellung (Breite, Höhe, `inline-size`, Bereiche, `not`/`and`/`or`, benannte Container, verschachtelt); der Stil wird mit den Maßen neu berechnet und neu dargestellt, höchstens dreimal |
+| 1.0.543 | Markdown: die offiziellen Beispiele als Prüflauf (`SpecCorpusTests`): CommonMark 0.31.2 (652 Beispiele, `spec.json`) und GFM 0.29 (672, `spec.txt`); Stand 213 von 652 und 218 von 672 bestanden |
+| 1.0.544 | Leistung (P-44 Punkt 1): Interpreter (`hostProperty`, `setHostProperty`); (`hostMarks`). `accessor(for:from:)`, `accessorKeys` |
+| 1.0.545 | Leistung (P-44 Punkt 3): `BinaryOperator`, `AssignmentOperator`, `UpdateOperator`  |
+| 1.0.546 | SVG-Verbesserungen (CSS-Animationen und Selektoren in SVG, W3C-Prüflauf)  |
+| 1.0.547 | MathML |
+| 1.0.548 | Very Private Tabs |
+| 1.0.549 | Very Private Tabs |
+| 1.0.550 | Very Private Tabs |
+| 1.0.551 | JavaScript: `SharedArrayBuffer` und `Atomics` und weiteres was ich gerade nicht alles aufzählen will |
+| 1.0.552 | JavaScript-Sprachmethoden |
+| 1.0.553 | JavaScript |
+| 1.0.554 | JavaScript - noch mehr und mehr und mehr |
+| 1.0.555 | CSS: `@container` Leistung |
+| 1.0.556 | JavaScript-Tempo |
+| 1.0.557 | JavaScript: `Set` nach ECMA-262 24.2 |
+| 1.0.558 | internal |
+| 1.0.559 | Very Private Tabs |
+| 1.0.560 | SVG zeigt jetzt auch eingebettete JPEG-XL-, AVIF- und HEIC-Bilder |
+| 1.0.561 | Compilerwarnungen beseitigt |
+| 1.0.562 | Speicherproblem beseitigt |
+| 1.0.563 | Klick auf einen Link führt zuerst die Skripte der Seite aus |
+| 1.0.564 | Seiten können `document.cookie` selbst überschreiben (F-448) |
+| 1.0.565 | `document.location = …` leitet weiter (F-449) |
+| 1.0.566 | `document.designMode` wird unterstützt |
+| 1.0.567 | Cookies bleiben auf Wunsch nach dem Beenden erhalten |
+| 1.0.568 | Text in bearbeitbaren Bereichen einer Seite lässt sich tippen und löschen |
+| 1.0.569 | Bearbeitbarer Seitentext: markieren, neue Zeilen, Zwischenablage (nur Text) und Rückgängig |
+| 1.0.570 | Bearbeitbarer Seitentext: Rechtschreibhilfe (nicht in privaten Tabs) |
+| 1.0.571 | Editoren auf Webseiten: Farben, Schriften und Ausrichtung |
+| 1.0.572 | Eingebettete Rahmen führen ihre Skripte wieder aus |
+| 1.0.573 | Die Meldung „Dieser Inhalt wird noch nicht unterstützt“ nennt den Inhaltstyp (F-454) |
+| 1.0.574 | Seiten finden das Element im Vollbild zuverlässig (`:fullscreen`, F-455) |
+| 1.0.575 | Performance |
+| 1.0.576 | „fehlende Funktion: finally“ (F-457) |
+| 1.0.577 | `zoom` vergrößert Längen und Schrift im Layout |
+| 1.0.578 | `shape-outside` (`circle`, `ellipse`, `inset`, `polygon`, `shape-margin`): Text fließt an der Form entlang |
+| 1.0.579 | Schleifen über Listen und `Map`-Inhalte brauchen deutlich weniger Speicher (F-458) |
+| 1.0.580 | Mauszeiger fix |
+| 1.0.581 | Text mit `user-select: none` lässt sich nicht markieren und nicht mit „Alles auswählen“ kopieren |
+| 1.0.582 | `appearance: none` nimmt Schaltflächen und Eingabefeldern ihr eigenes Aussehen |
+| 1.0.583 | Formeln (MathML): Das Paket rechnet Brüche, Wurzeln, Hoch- und Tiefstellung, Klammern, Summen und Tabellen |
+| 1.0.584 | Der Mauszeiger der Seite (`cursor`) wirkt in SwiftUI- und Metal-Darstellung nach derselben Zuordnung |
+| 1.0.585 | `pointer-events: none`  |
+| 1.0.586 | `list-style: none`, `::-webkit-details-marker`, `::marker` |
+| 1.0.587 | seufz CSS oder JavaScript was ist nur schlimmer |
+| 1.0.588 | `Intl.DateTimeFormat` nach ECMA-402 (F-459) |
+| 1.0.589 | Lücken von `Intl.DateTimeFormat`  |
+| 1.0.590 | internal |
+| 1.0.591 | internal |
+| 1.0.592 | Formeln (MathML) erscheinen in der Seite |
+| 1.0.593 | Skripte kennen `MathMLElement` |
+| 1.0.594 | Formeln (MathML) nach dem Standard abgeglichen |
+| 1.0.595 | Formeln (MathML): Operatorwörterbuch vollständig nach dem Standard  |
+| 1.0.596 | Verbesserungen beim Text in SVG-Bildern |
+| 1.0.597 | Speicher wird auch während einer langen JavaScript-Aufgabe freigegeben (F-460, F-461) |
+| 1.0.598 | internal |
+| 1.0.599 | JavaScript: `**`  |
+| 1.0.600 | JavaScript: `Temporal` liest `era` und `eraYear` im gregorianischen Kalender (F-463) |
+| 1.0.601 | JavaScript: abgeleitete `ArrayBuffer`, typisierte Felder und `DataView`  (F-464) |
+| 1.0.602 | JavaScript: `Float16Array`, `DataView` mit `getFloat16`/`setFloat16` |
+| 1.0.603 | internal |
+| 1.0.604 | JavaScript: fix (F-466) |
+| 1.0.605 | JavaScript: `DataView`-Methoden und `fill` nach dem Standard (F-467) |
+| 1.0.606 | CSS `content-visibility: hidden` fix |
+| 1.0.607 | CSS Flexbox |
+| 1.0.608 | Eingebettetes SVG |
+| 1.0.609 | CSS `@import` |
+| 1.0.610 | Seiten mit vielen Schriften - typisch Designer |
+| 1.0.611 | CSS-Attributselektoren beachten die Schalter `i` und `s` |
+| 1.0.612 | Kommentare in Selektoren sind zulässig (F-473) |
+| 1.0.613 | `style.sheet` folgt neuem Text des `style`-Elements (F-474) |
+| 1.0.614 | CSS: Werte bestimmter HTML-Attribute (`type`, `align` …) werden ohne Rücksicht auf Groß und klein verglichen (F-475) |
+| 1.0.615 | CSS: mathematische Funktionen (`min`, `max`, `clamp`, `round`, `mod`, `rem`, `abs`, `sign`, Winkel- und Exponentialfunktionen) werden ausgerechnet (F-476) |
+| 1.0.616 | CSS: `animation`, `animation-range` und ihre Einzeleigenschaften sind über `element.style`, `getComputedStyle` und `CSS.supports` nutzbar (F-477) |
+| 1.0.617 | CSS: die `background`-Eigenschaften und die Kurzform `background` sind über `element.style`, `getComputedStyle` und `CSS.supports` nutzbar (F-478) |
+| 1.0.618 | CSS: `text-decoration-line` ist in `element.style` und `getComputedStyle` bekannt (F-479) |
+| 1.0.619 | Eingebettetes SVG: Auch `svg` im HTML eines `foreignObject` findet Symbole, Verläufe und Muster aus anderen `svg` der Seite |
+| 1.0.620 | CSS Grid: Raster-Eigenschaften samt Kurzformen in `element.style`, `getComputedStyle` und `CSS.supports`; benutzte Spurbreiten sind abfragbar (F-480) |
+| 1.0.621 | CSS: `@scope` und `:scope` werden unterstützt (F-481) |
+| 1.0.622 | MathML: Wurzeln zeigen alle ihre Kinder, verschachtelte Wurzeln erscheinen vollständig (F-482) |
+| 1.0.623 | MathML: Unter- und Überstellungen wie „n → +∞“ bei „lim“ ragen nicht mehr in das Grundzeichen (F-483) |
+| 1.0.624 | Eingebettetes SVG erbt `fill`, `stroke`, Schrift und weitere Eigenschaften von den umgebenden Elementen; Links im SVG sind anklickbar |
+| 1.0.625 | CSS-Farben nach Color 4 und 5 (`hwb`, `lab`, `lch`, `oklab`, `oklch`, `color()`, `color-mix()`, relative Farben, alle Namen) mit genormter Schreibweise in `element.style` und `getComputedStyle` (F-484) |
+| 1.0.626 | CSS-Rahmen: `border`, Seiten-, Radius- und `border-image`-Eigenschaften über `element.style`, `getComputedStyle` und `CSS.supports` (F-485) |
+| 1.0.627 | CSS: `border-color: currentcolor` nimmt die Textfarbe (F-489) |
+| 1.0.628 | CSS: `q` zeigt Anführungszeichen passend zur Sprache, `open-quote` und `close-quote` wirken (F-490) |
+| 1.0.629 | CSS: `content` und `quotes` lassen sich über `element.style` setzen (F-491) |
+| 1.0.630 | CSS-Tabellen: Tabellen-Eigenschaften |
+| 1.0.631 | CSS-Tabellen: Leere Zeilen und Zeilengruppen erhalten die vorgegebene Höhe (F-493) |
+| 1.0.632 | Datenschutz: Global Privacy Control und „Do Not Track“ werden gesendet und sind für Skripte sichtbar, in den Sicherheitseinstellungen abschaltbar (Very Private Tabs: fest nur GPC) |
+| 1.0.633 | Very Private Tabs: Skripte sehen dieselbe Sprache wie der Server, nicht die Systemsprache (F-494) |
+| 1.0.634 | MathML: Falsch gezählte Elemente verlieren keine Zeichen mehr (F-486) |
+| 1.0.635 | CSS: `getComputedStyle` kennt `writing-mode` (F-487) |
+| 1.0.636 | HTML: `tabIndex` begrenzt Werte außerhalb von 32 Bit (F-488) |
+| 1.0.637 | PDF-Dateien werden in der Seitenansicht angezeigt (ADR-0056), `plugins` und `mimeTypes` nach Standard |
+| 1.0.638 | Kontextmenü auf Links: „Speichern unter…“ lädt herunter statt anzuzeigen |
+| 1.0.639 | CSS: Text-Eigenschaften über `element.style`, `getComputedStyle` und `CSS.supports` (F-497) |
+| 1.0.640 | CSS: berechnete Werte von `white-space: break-spaces` und `word-spacing: normal` (F-498) |
+| 1.0.641 | CSS: `element.style.clear` wird angenommen (F-499) |
+| 1.0.642 | CSS-Kästen: `margin`, `padding`, `overflow`, Größen, `float` und `clear` genormt gelesen und geschrieben; `inline-start`/`inline-end` und `ex` wirken; Web-Animationen mischen `margin` und `padding` (F-500) |
+| 1.0.643 | CSS: `contain` wirkt, `content-visibility` ist aus Skripten setzbar (F-502) |
+| 1.0.644 | Skripte: `Range.getBoundingClientRect` und `getClientRects` (F-495) |
+| 1.0.645 | Skripte: Ein neuer `Range` hat `collapsed` und `commonAncestorContainer` (F-503) |
+| 1.0.646 | Skripte: `element.innerText` lässt sich setzen (F-504) |
+| 1.0.647 | JavaScript: Vererbungsregeln |
+| 1.0.648 | CSS-Animationen: `AnimationEvent`, `TransitionEvent` und `@keyframes`-Regeln verhalten sich nach Norm |
+| 1.0.649 | internal |
+| 1.0.650 | internal |
+| 1.0.651 | CSS-Kaskade: `revert-layer` und `revert-rule` wirken (F-507) |
+| 1.0.652 | CSS: Angaben direkt in `@scope` gelten für die Wurzel des Bereichs (F-508) |
+| 1.0.653 | Leistung |
+| 1.0.654 | Skripte: `CompressionStream` und `DecompressionStream` (`gzip`, `deflate`, `deflate-raw`, `brotli`), in Fenstern und Workern (F-511) |
+| 1.0.655 | CSS: feststehende Rechnungen erscheinen in `element.style` als `calc()` (F-512) |
+| 1.0.656 | CSS: falsch gebildete Rechnungen wie `min()` werden abgelehnt; `progress()` (F-513) |
+| 1.0.657 | CSS: Einheiten `q`, `ch` und `ic` (F-514) |
+| 1.0.658 | CSS: `:heading` und `:heading(…)` (F-515) |
+| 1.0.659 | Skripte: SVG-Schnittstellen nach SVG 2 ohne Zeichner, SVG-Elemente haben `onclick` und die übrigen `on…`-Eigenschaften (F-516) |
+| 1.0.660 | CSS: `list-style-type`, `list-style` und `counter()` nehmen alle vordefinierten Zählweisen und Aliase an (F-518) |
+| 1.0.661 | Skripte: `CompressionStream` und `DecompressionStream` arbeiten bei `gzip`, `deflate` und `deflate-raw` stückweise |
+| 1.0.662 | CSS: Verläufe werden in genormter Schreibweise geschrieben (F-519) |
+| 1.0.663 | CSS: berechnete Verläufe mit `rgb()` und Pixelwerten (F-520) |
+| 1.0.664 | CSS: `box-shadow` über `element.style`, `getComputedStyle` und `CSS.supports` (F-521) |
+| 1.0.665 | CSS: Schrift-Eigenschaften nach CSS Fonts 4 in `element.style`, `getComputedStyle` und `CSS.supports`, samt Kurzformen und Systemschriften (F-522) |
+| 1.0.666 | Teuflische Fehler versteckt |
+| 1.0.667 | CSS: `font-size` mit Schlüsselwörtern wirkt (F-523) |
+| 1.0.668 | CSS: die `font`-Kurzform nimmt die Schriftbreite an (F-524) |
+| 1.0.669 | Schriften aus `@font-face` sind vor `document.fonts.ready` geladen (F-525) |
+| 1.0.670 | CSS Grid: absolut positionierte Elemente richten sich am Rasterbereich aus (F-526) |
+| 1.0.671 | CSS Grid: Prozenthöhen von Rasterelementen (F-527) |
+| 1.0.672 | CSS Grid: leere Raster behalten Spuren und Höhe (F-528) |
+| 1.0.673 | CSS Grid: genormte Kurzschreibweise der Rasterlagen (F-529) |
+| 1.0.674 | CSS Grid: rechts-nach-links (F-530) |
+| 1.0.675 | Skripte: `offsetLeft`/`offsetTop` stimmen bei ungleich breiten Rahmen (F-531) |
+| 1.0.676 | F-532: Der Mauszeiger wird über Links zur Hand und folgt `cursor` der Seite (SwiftUI und Metal) |
+| 1.0.677 | ⌃⌘-Klick auf einen Link öffnet ihn in einem neuen Very Private Tab, wie ⌘-Klick (neuer Tab) und ⌥⌘-Klick (privater Tab) analog zu den Kürzeln für neue Tabs |
+| 1.0.678 | Kontextmenü eines Links: in neuem Tab, privatem Tab oder Very Private Tab öffnen, getrennt von „Speichern unter…“ |
+| 1.0.679 | Desktopversion: Das Kontextmenü eines Links hat einen Eintrag „In neuem Tab öffnen“, der mit ⌥ zum privaten und mit ⌃ zum Very Private Tab wird; in der Kürzelliste aufgeführt |
+| 1.0.680 | Menü optimiert |
+| 1.0.681 | Skripte: SVG-Geometrie  |
+| 1.0.682 | Skripte: SVG-Textmaße |
+| 1.0.683 | F-533: `element.style` |
+| 1.0.684 | F-534: Medienabfragen mit weiteren Längeneinheiten |
+| 1.0.685 | F-535: Seitenverhältnis in Medienabfragen mit `calc()` |
+| 1.0.686 | Skripte: `fetch`, `XMLHttpRequest` und `WebSocket` im `Worker`, mit den Regeln der Seite (ADR-0098, Stufe 1) |
+| 1.0.687 | F-536: `[[IsHTMLDDA]]` (Anhang B.3.6) wird unterstützt |
+| 1.0.688 | F-537: `Reflect.get` und `Reflect.set` beachten den Empfänger |
+| 1.0.689 | F-538: `RegExp.prototype.compile` |
+| 1.0.690 | F-539: `RegExp()` |
+| 1.0.691 | F-540: `substr`, `escape` und `unescape` melden Fehler der Umwandlung |
+| 1.0.692 | F-541: `eval` |
+| 1.0.693 | F-542: Übersetzte reguläre Ausdrücke dürfen größer werden - der Speicher des User scheint wohl niemanden zu interessieren |
+| 1.0.694 | F-543: `Number.prototype` |
+| 1.0.695 | F-544: `Number` und `toFixed` fixed |
+| 1.0.696 | F-545: `Reflect.construct(Number, …)` |
+| 1.0.697 | F-546: Verschachtelte CSS-Regeln wirken |
+| 1.0.698 | F-547: `line-height` in `em` rechnet mit der Schriftgröße des Elements |
+| 1.0.699 | F-548: `cssRules` und `insertRule` für verschachtelte Regeln |
+| 1.0.700 | F-549: Ein absolut positionierter, von Haus aus inline gesetzter Kasten steht am Ende des Textes |
+| 1.0.701 | F-550: Absolut positionierte Kästen in schmalen Rasterbereichen werden nicht schmaler als ihr kleinster Inhalt |
+| 1.0.702 | F-551: `document.fonts.ready` wartet beim Laden auch auf Schriften für eingefügte Inhalte |
+| 1.0.703 | F-552: Eine eingeklappte Spalte verkleinert die Tabelle |
+| 1.0.704 | F-553: Eine eingeklappte Zeile verkleinert auch eine Tabelle mit vorgegebener Höhe |
+| 1.0.705 | F-554: Zellabstand 2 px gilt nur beim Element `table`, nicht bei jedem `display: table` |
+| 1.0.706 | F-555: `border`, `frame` und `rules` an `table` wirken auch in den berechneten Werten |
+| 1.0.707 | F-556: Die Eigenschaften `transition-…` lassen sich in Skripten setzen und berechnet lesen |
+| 1.0.708 | F-557: Die Kurzform `transition` im Attribut `style` ist in ihren Langformen lesbar |
+| 1.0.709 | F-558: `position-area` weist ungültige Werte ab und schreibt gültige in der vorgeschriebenen Reihenfolge |
+| 1.0.710 | Skripte: SVG-Animationen steuern |
+| 1.0.711 | Skripte für SVG-Animationen |
+| 1.0.712 | Raster: `display: grid-lanes` und `inline-grid-lanes` |
+| 1.0.713 | Raster: Mindestbreite über mehrere `fr`-Spalten nach Anteilen |
+| 1.0.714 | Raster: `min-width: 0` und `min-height: 0` lassen Spuren schrumpfen |
+| 1.0.715 | Raster: Zeilen füllen `min-height` |
+| 1.0.716 | Raster: Spuren mit `fit-content()` bleiben schmal |
+| 1.0.717 | Raster: Zeilenabstand in Prozent |
+| 1.0.718 | Raster: `min-width: min-content` |
+| 1.0.719 | SVG: per Klick gestartete Animationen laufen nach Änderungen durch Skripte weiter |
+| 1.0.720 | Farbverläufe |
+| 1.0.721 | Farbverläufe verlaufen sich |
+| 1.0.722 | Raster: `margin`/`padding` in Prozent im Raster, Pixelwerte in `getComputedStyle` |
+| 1.0.723 | Raster: Bilder, Steuerelemente und Text allein als Rasterelemente |
+| 1.0.724 | Raster: `align-items: baseline` im Raster |
+| 1.0.725 | Raster: `auto-fit` fällt auch in Zeilen zusammen |
+| 1.0.726 | Raster: `repeat(auto-fill)` mit Höchst- und Mindestmaß |
+| 1.0.727 | Raster: Rasterhöhe in Prozent |
+| 1.0.728 | Raster: Gestreckte Rasterelemente schrumpfen auf die Zeilenhöhe |
+| 1.0.729 | Raster: `min-width` im Raster mit Abständen und Rahmen |
+| 1.0.730 | Raster: Elemente über mehrere Spuren mit fester Höchstbreite |
+| 1.0.731 | Raster: `fit-content()` mit Prozent |
+| 1.0.732 | Raster: Lage absolut positionierter Kinder im Raster |
+| 1.0.733 | Raster: `display` mit zwei Wörtern (`inline grid`, `block flex`) |
+| 1.0.734 | Raster: Liniennamen hinter `repeat(auto-…)` |
+| 1.0.735 | Raster: Unbekannte Liniennamen rückwärts |
+| 1.0.736 | Raster: `min-height`/`max-height` in Prozent |
+| 1.0.737 | Raster: Mindestmaße in Prozent bei der Spurgröße |
+| 1.0.738 | Raster: Schwimmende Kinder in Rasterelementen |
+| 1.0.739 | Raster: Höhen in Prozent in gestreckten Elementen |
+| 1.0.740 | Raster: `row-gap` in Prozent bei offener Höhe |
+| 1.0.741 | Grundlinie: führender Zeilenumbruch, leere Zeilen folgen Schrift und `line-height` |
+| 1.0.742 | Grundlinie von Zeilen, die nur `top`, `middle` oder `bottom` ausgerichtete Teile enthalten |
+| 1.0.743 | CSS: `text-decoration-*` und `text-underline-*` in Skripten |
+| 1.0.744 | CSS: Betonungszeichen |
+| 1.0.745 | CSS: Grundlinien-Eigenschaften |
+| 1.0.746 | CSS: nimmt kein Ende |
+| 1.0.747 | CSS: `text-shadow` |
+| 1.0.748 | Leistung |
+| 1.0.749 | Sicherheit |
+| 1.0.750 | Leistung |
+| 1.0.751 | Skripte können `flex-grow`, `flex-shrink` und `flex-basis` setzen |
+| 1.0.752 | Unterstreichungen und Überstreichung |
+| 1.0.753 | Betonungszeichen (`text-emphasis`) werden gezeichnet |
+| 1.0.754 | Hoch- und Tiefstellung per `vertical-align` |
+| 1.0.755 | Trennungseinstellungen `hyphens: none` und `hyphenate-character` |
+| 1.0.756 | CSS Flexbox: Absolut positionierte Kinder stehen nach `justify-content` und `align-items`/`align-self` |
+| 1.0.757 | CSS Flexbox: `start`, `end`, `left`, `right` messen an der richtigen Seite |
+| 1.0.758 | CSS Flexbox: `align-self: normal` und `last baseline` |
+| 1.0.759 | CSS Flexbox: `self-start`/`self-end` folgen der Schreibrichtung des Elements |
+| 1.0.760 | `selectorText` in der Schreibweise des CSSOM |
+| 1.0.761 | Falsche `An+B`-Angaben werden abgelehnt |
+| 1.0.762 | `mediaText` und `matchMedia().media` kanonisch, Ungültiges wird `not all` |
+| 1.0.763 | `only (…)` ohne Medienart trifft nicht zu |
+| 1.0.764 | CSS `if()` mit `style()`, `media()`, `supports()` und `else` |
+| 1.0.765 | Ungültige Selektoren werfen eine `DOMException` `SyntaxError` |
+| 1.0.766 | Rechenfunktionen mit `em`, `rem`, `ex`, `ch` |
+| 1.0.767 | `CSS.supports` |
+| 1.0.768 | JavaScript: `Map.prototype.forEach` fix |
+| 1.0.769 | Leistung |
+| 1.0.770 | Leistung |
+| 1.0.771 | Leistung |
+| 1.0.772 | CSS-Übergänge laufen für Skripte |
+| 1.0.773 | CSS-Animationen: `animationstart` und `animationend` |
+| 1.0.774 | `getAnimations` mit `CSSTransition`/`CSSAnimation`, |
+| 1.0.775 | Viele gleichzeitige Animationen verbessert |
+| 1.0.776 | CSS Grid Lanes: Kurzform `grid-lanes` und `grid-lanes-direction` |
+| 1.0.777 | Alles wird gut |
+| 1.0.778 | CSS Grid Lanes: `fit-tolerance` |
+| 1.0.779 | CSS Grid Lanes: Mindesthöhe und Prozenthöhen bei Wiederholungen |
+| 1.0.780 | CSS Grid Lanes: Wiederholungen nach dem Inhalt; bei normalem Grid wird `repeat(auto-…, auto)` übergangen |
+| 1.0.781 | CSS Grid Lanes: implizite Spuren vor dem Raster |
+| 1.0.782 | CSS Grid: Spannen über `max-content` und `min-content` |
+| 1.0.783 | CSS Grid: `min-width` beim Messen der Inhaltsbreite |
+| 1.0.784 | CSS Grid: `safe` bei `justify-content`/`align-content` |
+| 1.0.785 | CSS Grid: automatische Untergrenze und feste Höchstbreite |
+| 1.0.786 | CSS Grid: `safe` bei `justify-self`/`align-self` |
+| 1.0.787 | CSS Grid: `min-height` geht einer kleineren Höhe vor |
+| 1.0.788 | Breite `inline-block`-Elemente |
+| 1.0.789 | Tabellen: `width: min-content`, `max-content`, `fit-content` |
+| 1.0.790 | Leere Tabellen ohne Breite |
+| 1.0.791 | Tabellenbeschriftung bestimmt die Mindestbreite |
+| 1.0.792 | Zeilen und Spalten innerhalb des äußeren `border-spacing` |
+| 1.0.793 | `border-spacing` in Web Animations |
+| 1.0.794 | Web Animations |
+| 1.0.795 | Blocksatz und `text-align-last` |
+| 1.0.796 | `text-wrap: balance` |
+| 1.0.797 | `text-wrap: pretty` |
+| 1.0.798 | `tab-size` mit echten Tabstopps |
+| 1.0.799 | `wrap-inside: avoid` |
+| 1.0.800 | Automatische Silbentrennung (`hyphens: auto`, `hyphenate-limit-*`) |
+| 1.0.801 | `line-break` und `word-break` |
+| 1.0.802 | WLAN abgeschaltet |
+| 1.0.803 | `text-transform`-Sonderwerte und Leerraum-Eigenschaften |
+| 1.0.804 | Hängende Satzzeichen und CJK-Abstände |
+| 1.0.805 | Vertikale Ausrichtung, Grundlinien, `text-box` |
+| 1.0.806 | `initial-letter` |
+| 1.0.807 | Weitere Textlinien, `text-fit`, `text-group-align` |
+| 1.0.808 | internal |
+| 1.0.809 | Leistung |
+| 1.0.810 | Leistung |
+| 1.0.811 | Animationen mischen zusammengesetzte Werte |
+| 1.0.812 | `composite` und `animation-composition` |
+| 1.0.813 | Zeitfunktion in CSS-Animationen ohne `from` |
+| 1.0.814 | Übergänge von `border-color` mit mehreren Farben |
+| 1.0.815 | `element.style.backdropFilter` prüft Werte |
+| 1.0.816 | internal |
+| 1.0.817 | `ArrayBuffer` mit veränderbarer Größe  |
+| 1.0.818 | `TypedArray` und `DataView` besser |
+| 1.0.819 | `transfer`, `transferToFixedLength`, `detached` |
+| 1.0.820 | `TypedArray`, `DataView` und `Atomics` werfen die vorgeschriebenen Fehler - als hätten wir nicht genug Fehler |
+| 1.0.821 | Elemente von `TypedArray` verhalten sich nach Norm |
+| 1.0.822 | internal |
+| 1.0.823 | `Array.length` wird beim Definieren geprüft |
+| 1.0.824 | `caller` und `arguments` sind gesperrt |
+| 1.0.825 | `apply` weist Nicht-Objekte ab |
+| 1.0.826 | Private Namen gelten je Klassenauswertung |
+| 1.0.827 | Private Methoden und Zugriffe |
+| 1.0.828 | `extends` und statische `prototype`-Angaben  |
+| 1.0.829 | `setPrototypeOf`, `Reflect.set` und `__proto__` nach Norm |
+| 1.0.830 | `Object.prototype`-Methoden, `fromEntries` und `groupBy` prüfen Eingaben |
+| 1.0.831 | Proxy-Fallen für Prototyp und Erweiterbarkeit |
+| 1.0.832 | Proxy-Falle `defineProperty` |
+| 1.0.833 | Proxy-Invarianten; `ownKeys` behält Symbole |
+| 1.0.834 | `Proxy` weist Symbole als Handler ab |
+| 1.0.835 | `Promise`-Funktionen beachten ihren Empfänger |
+| 1.0.836 | `Map`, `WeakMap` und `WeakSet` prüfen Empfänger und Einfüger |
+| 1.0.837 | Grenzfälle von `take`, `drop` und `JSON.parse` |
+| 1.0.838 | Formeln verwenden die Schrift der Seite (`font-family`) |
+| 1.0.839 | Grenzen für die `MATH`-Tabelle fremder Schriften |
+| 1.0.840 | Extreme Werte fremder Formelschriften werden begrenzt |
+| 1.0.841 | `mtext` mit Inhalt gilt als Leerraum-artig nach Norm |
+| 1.0.842 | Ausgeblendete Childs nehmen in Formeln keinen Platz weg |
+| 1.0.843 | `font-size` in Formeln folgt der Skriptebene |
+| 1.0.844 | `document.fonts` vs. `@font-face` |
+| 1.0.845 | Formelschriften ohne `MATH`-Tabelle erhalten Werte aus den Schriftmaßen |
+| 1.0.846 | Maße der Teile einer Formel liegen auf 1/64 Punkt |
+| 1.0.847 | Rasterspuren lassen sich überblenden und addieren |
+| 1.0.848 | Gestreckte Raster und Flex-Elemente ordnen ihre Inhalte neu an |
+| 1.0.849 | `aspect-ratio` leitet aus Prozenthöhen eine Breite ab |
+| 1.0.850 | `width: min-content` eines Rasters umfasst alle Spalten |
+| 1.0.851 | `span <Name>` zählt benannte Rasterlinien |
+| 1.0.852 | `initial` wirkt in Keyframes für Raster-Eigenschaften |
+| 1.0.853 | Flexible Rasterzeilen halten die Höchsthöhe ein |
+| 1.0.854 | `min-width` und `max-width` gelten auch bei Inhaltsbreiten |
+| 1.0.855 | Volle Rasterspuren wachsen bei großen Spannen nicht mehr mit |
+| 1.0.856 | Eine angegebene Breite gilt vor einem kleineren `min-width` |
+| 1.0.857 | `Intl.DurationFormat`, dazu Zeiteinheiten in `NumberFormat` und `ListFormat` |
+| 1.0.858 | Sprachlisten werden nach Norm gelesen und geprüft |
+| 1.0.859 | Zahlschrift in der Sprachkennung (`-u-nu-…`) wird verstanden |
+| 1.0.860 | Die Inhaltsrichtlinie `style-src` wird durchgesetzt |
+| 1.0.861 | Beliebig viele leere Rahmen erhalten ein Fenster |
+| 1.0.862 | Leere Rahmen liefern berechnete Stile |
+| 1.0.863 | Ein leeres `iframe` hält die Zeitgeber nicht mehr an |
+| 1.0.864 | Schnelleres Suchen nach `id` (`getElementById`) |
+| 1.0.865 | `iframe srcdoc` übernimmt die Inhaltsrichtlinie der einbettenden Seite |
+| 1.0.866 | Video und Ton holen vorab die Kopfdaten (`preload`) |
+| 1.0.867 | Webseiten können Gamecontroller nutzen (in privaten Tabs nur nach Freigabe, in Very Private Tabs nie) |
+| 1.0.868 | Wechsel von IoT auf IoH |  
+| 1.0.869 | Webseiten können nach einem Klick den Zeiger sperren; Esc gibt ihn immer frei |
+| 1.0.870 | Absolut positionierte Kästen mit `top` und `bottom` werden gestreckt |
+| 1.0.871 | Inhalte sehen die gestreckte Höhe |
+| 1.0.872 | Positionierte Kästen beziehen sich auf den richtigen Kasten |
+| 1.0.873 | Außenabstände bleiben in absolut positionierten Kästen |
+| 1.0.874 | internal |
+| 1.0.875 | Logische Abstände sind lesbar |
+| 1.0.876 | `calc` in Abständen bleibt als berechneter Wert erhalten |
+| 1.0.877 | `overlay`  |
+| 1.0.878 | `height: min-content`, `max-content` und `fit-content` gelten bei positionierten Kästen |
+| 1.0.879 | internal |
+| 1.0.880 | internal |
+| 1.0.881 | Skripte (`assignedElements`, `assignedNodes`, `assignedSlot`) |
+| 1.0.882 | `compareBoundaryPoints`, `comparePoint` und `intersectsNode` an Bereichen |
+| 1.0.883 | `scrollWidth` und `scrollHeight` sind verfügbar |
+| 1.0.884 | `element.style` nimmt `row-reverse`, `column-reverse` und die `flex`-Kurzform an |
+| 1.0.885 | `getComputedStyle` nennt die Flex-Eigenschaften und Ausrichtungen |
+| 1.0.886 | Animationen rechnen `order` richtig |
+| 1.0.887 | Große `flex-grow`- und `flex-shrink`-Werte gelten |
+| 1.0.888 | `scrollWidth` erkennt mit Auslassungspunkten gekürzten Text |
+| 1.0.889 | `Map` und `Set` mit Objekten als Schlüssel brauchen wieder wenig Speicher |
+| 1.0.890 | internal |
+| 1.0.891 | Leistung |
+| 1.0.892 | Leistung |
+| 1.0.893 | Klicks, Zeiger und `elementFromPoint` fix |
+| 1.0.894 | Fest und absolut positionierte Kästen richten sich nach Schreibrichtung des Bezugskastens aus |
+| 1.0.895 | CSS-Übergänge bleiben erhalten, wenn mehrere Elemente nacheinander geändert werden |
+| 1.0.896 | `transition: all` erfasst auch die Ausrichtungs-Eigenschaften |
+| 1.0.897 | `Map`- und `Set`-Kennungen sind für Seiten unsichtbar |
+| 1.0.898 | internal |
+| 1.0.899 | Leistung |
+| 1.0.900 | Leistung |
+| 1.0.901 | Leistung |
+| 1.0.902 | Webseiten können Daten mit `indexedDB` speichern (Grundfunktionen; Indizes und Cursor folgen) |
+| 1.0.903 | Leistung |
+| 1.0.904 | `indexedDB` kann Indizes, Schlüsselbereiche, Cursor und `getAll` |
+| 1.0.905 | `indexedDB`: `versionchange`, `blocked` und `indexedDB.databases()` |
+| 1.0.906 | Listen auf Webseiten lassen sich wieder verlängern, nachdem sie in einem `Set` oder einer `Map` standen |
+| 1.0.907 | `new Array(n)` legt eine Liste mit Lücken an, wie im Standard |
+| 1.0.908 | internal |
+| 1.0.909 | Leistung |
+| 1.0.910 | Leistung |
+| 1.0.911 | Help! |
+| 1.0.912 | Leistung |
+| 1.0.913 | Leistung |
+| 1.0.914 | Leistung |
+| 1.0.915 | Seiten mit vielen Stilregeln laden schneller (github.com mit Skripten rund 8 % schneller) |
+| 1.0.916 | SVG-Verläufe werden auch gefunden, wenn verlinkte Stylesheets oder eigene CSS-Eigenschaften auf sie verweisen |
+| 1.0.917 | Leistung |
+| 1.0.918 | `shift` und `splice` halten Einschränkungen einzelner Listenelemente wieder ein |
+| 1.0.919 | Very Private Tabs: Ein abgebrochener Verbindungsaufbau endet mit einer Fehlermeldung |
+| 1.0.920 | Seiten, die beim Laden `indexedDB` benutzen, bekommen wieder alle Antworten |
+| 1.0.921 | „Bild speichern unter…“: im Original Bit für Bit oder gewandelt nach PNG, JPEG, TIFF, HEIC und AVIF |
+| 1.0.922 | Ein einzelnes Bild öffnet als Seite, aus einer Datei (⌘O) wie über seine Adresse |
+| 1.0.923 | `indexedDB` für Yorker |
+| 1.0.924 | Beim Löschen der Websitedaten erfahren offene Datenbankverbindungen `close` |
+| 1.0.925 | Leistung |
+| 1.0.926 | Ein gescheitertes `add` in `indexedDB` verbraucht keine laufende Nummer mehr |
+| 1.0.927 | `[object Blob]`, `[object File]` |
+| 1.0.928 | `DOMQuad` ist verfügbar |
+| 1.0.929 | JPEG XR wird angezeigt: in Seiten, als Bilddatei und in SVG; in privaten Tabs nur mit Schalter (auch per MDM) |
+| 1.0.930 | JPEG XR erzeugen: `canvas.toDataURL` und „Bild speichern unter“ (verlustfrei, mit Metadaten) |
+| 1.0.931 | Leistung |
+| 1.0.932 | Listen |
+| 1.0.933 | noch mehr Listen |
+| 1.0.934 | Leistung bei Listen |
+| 1.0.935 | Leistung |
+| 1.0.936 | Leistung |
+| 1.0.937 | Leistung |
+| 1.0.938 | Listen-Iteratoren sehen nachträgliche Änderungen |
+| 1.0.939 | Unterstützung von eigenen Promise-ähnlichen Objekten in JavaScript |
+| 1.0.940 | Leistung |
+| 1.0.941 | `Object`-Funktionen in JavaScript halten den Standard genauer ein; `toLocaleString` gibt es jetzt an allen Objekten |
+| 1.0.942 | Eigenschaftsnamen in JavaScript, die mit einem Steuerzeichen beginnen, gehen nicht mehr verloren |
+| 1.0.943 | Ein `Proxy` ohne eigene Schlüsselabfrage in JavaScript nennt die Schlüssel in der Reihenfolge seines Ziels |
+| 1.0.944 | `JSON.parse` mit `reviver` in JavaScript geht Listen über ihre Länge durch |
+| 1.0.945 | Ein `Proxy` in der Prototypkette in JavaScript wirkt jetzt auch beim Erben |
+| 1.0.946 | Ein `Proxy` ohne eigene Fallen sowie `Reflect.set` und `Reflect.get` in JavaScript beachten den Empfänger |
+| 1.0.947 | `for-in` über einen `Proxy` in JavaScript nennt nur aufzählbare Namen |
+| 1.0.948 | `Proxy` in JavaScript hat kein `prototype` mehr, und seine Widerrufsfunktion lässt sich nicht als Konstruktor benutzen |
+| 1.0.949 | Leistung |
+| 1.0.950 | Textfunktionen in JavaScript halten den Standard genauer ein |
+| 1.0.951 | Leistung |
+| 1.0.952 | Leistung |
+| 1.0.953 | `JSON.parse` in JavaScript gibt dem `reviver` den ursprünglichen Text einfacher Werte mit |
+| 1.0.954 | Meldungen und Rückfragen einer Seite |
+| 1.0.955 | Beim Tippen in ein Feld einer Seite werden Leertaste, Pfeile, Pos1 und Ende nicht mehr zum Rollen abgefangen |
+| 1.0.956 | Leistung |
+| 1.0.957 | Leistung |
+| 1.0.958 | Fix Mauszeiger |
+| 1.0.959 | Fix Buttons |
+| 1.0.960 | Fix Ausklappmenüs aus Web-Komponenten |
+| 1.0.961 | Seiten können Teile von Web-Komponenten mit `::part()` gestalten |
+| 1.0.962 | `@supports` und `CSS.supports` erkennen vorhandene Eigenschaften |
+| 1.0.963 | Absolut oder fest positionierte Knöpfe und Ankreuzfelder stehen an ihrer Stelle und haben die angegebene Größe |
+| 1.0.964 | Eingabefelder folgen Breitenangaben in Prozent |
+| 1.0.965 | Eingebettete Hintergrundbilder (`data:`) werden angezeigt |
+| 1.0.966 | Media-Abfragen mit `-webkit-device-pixel-ratio` in Bereichsschreibweise greifen |
+| 1.0.967 | Leistung |
+| 1.0.968 | JavaScript: Abfragen wie `querySelectorAll` finden bei gleich aussehenden Nachbarelementen die richtigen |
+| 1.0.969 | Leistung |
+| 1.0.970 | Eingebettete Rahmen rechnen mit ihrer eigenen Breite und Höhe (`vh`, `@media`, `innerHeight`) |
+| 1.0.971 | Leistung |
+| 1.0.972 | Leistung |
+| 1.0.973 | JavaScript: Module mit `await` melden ihren Fehler |
+| 1.0.974 | Leistung |
+| 1.0.975 | JavaScript: Ersetzungsfunktionen erhalten die benannten Gruppen eines regulären Ausdrucks |
+| 1.0.976 | JavaScript: Teilen und Ersetzen mit regulären Ausdrücken zerschneidet keine Zeichen außerhalb der Grundebene mehr |
+| 1.0.977 | JavaScript: `RegExp.escape` maskiert auch Zeilenumbrüche, Leerzeichen und einzelne Ersatzzeichen |
+| 1.0.978 | Seiten können Zeichenflächen als WebP ausgeben (`toDataURL`, `toBlob`) |
+| 1.0.979 | „Bild speichern unter“ kann Bilder verlustfrei als WebP speichern |
+| 1.0.980 | Leistung |
+| 1.0.981 | Fix Videosteuerung |
+| 1.0.982 | Fix BigInt |
+| 1.0.983 | Fix CSS Flex |
+| 1.0.984 | internal |
+| 1.0.985 | Seiten können Dateiinhalte als Datenstrom lesen (`Blob.stream()`) |
+| 1.0.986 | internal |
+| 1.0.987 | internal |
+| 1.0.988 | Beim Verlassen erfährt eine Seite davon (`beforeunload`, `pagehide`, `visibilitychange`, `unload`) |
+| 1.0.989 | Seiten können mit `fetch` und `XMLHttpRequest` auch Binärdaten und `Blob` senden |
+| --- | --- |
