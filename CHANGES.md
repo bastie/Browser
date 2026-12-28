@@ -467,11 +467,11 @@
 | 1.0.467 | Ereignisse aus Eingaben von Hand (`input`, `change`, `submit`, Tasten, Fokus) sind `isTrusted` (F-347) |
 | 1.0.468 | Eingebaute Objekte nennen ihre Art (`Uint8Array`, `Map`, `Promise` …) (F-348) |
 | 1.0.469 | Schaltflächen in Rahmen werden gezeigt und lassen sich drücken (F-350) |
-| 1.0.470 | `iframe` mit Höhe in Prozent; damit erscheint der Zustimmungs-Dialog von golem.de in der Probe (F-351, F-346) |
+| 1.0.470 | `iframe` mit Höhe in Prozent |
 | 1.0.471 | Schaltflächen folgen `width`, `height` und `padding` (F-352) |
 | 1.0.472 | `document.open`, `write`, `close` an leeren Rahmen und erzeugten Dokumenten (F-353) |
 | 1.0.473 | Schaltflächen zeigen die Farben der Seite (F-354) |
-| 1.0.474 | Ereignis-Eigenschaften `onclick` usw. vorhanden; der Zustimmungs-Knopf von golem.de reagiert (F-356) |
+| 1.0.474 | Ereignis-Eigenschaften `onclick` usw. vorhanden |
 | 1.0.475 | CORS: `fetch` und `XMLHttpRequest` zu fremder Herkunft mit Vorabfrage, auch `PUT`, `PATCH`, `DELETE`, `HEAD` (ADR-0050, Stufe 2; F-357) |
 | 1.0.476 | Streams: `ReadableStream`, `WritableStream`, `TransformStream` (F-358, ADR-0075) |
 | 1.0.477 | `src` ist die vollständige Adresse (F-359) |
@@ -913,7 +913,7 @@
 | 1.0.912 | Leistung |
 | 1.0.913 | Leistung |
 | 1.0.914 | Leistung |
-| 1.0.915 | Seiten mit vielen Stilregeln laden schneller (github.com mit Skripten rund 8 % schneller) |
+| 1.0.915 | Leistung |
 | 1.0.916 | SVG-Verläufe werden auch gefunden, wenn verlinkte Stylesheets oder eigene CSS-Eigenschaften auf sie verweisen |
 | 1.0.917 | Leistung |
 | 1.0.918 | `shift` und `splice` halten Einschränkungen einzelner Listenelemente wieder ein |
