@@ -989,3 +989,101 @@
 | 1.0.988 | Beim Verlassen erfährt eine Seite davon (`beforeunload`, `pagehide`, `visibilitychange`, `unload`) |
 | 1.0.989 | Seiten können mit `fetch` und `XMLHttpRequest` auch Binärdaten und `Blob` senden |
 | --- | --- |
+| 1.0.990 | Skripte können die Seite rollen |
+| 1.0.991 | Eigene Formularfelder einer Seite werden mit dem Formular abgeschickt |
+| 1.0.992 | Seiten merken, wenn sich Fenstergröße oder Darstellung ändern |
+| 1.0.993 | Kennwortfelder |
+| 1.0.994 | Very Private Tabs  |
+| 1.0.995 | Very Private Tabs |
+| 1.0.996 | Härtung |
+| 1.0.997 | Farbverläufe Fix |
+| 1.0.998 | Leistung |
+| 1.0.999 | `currentTarget` |
+| 1.0.1000 | internal |
+| 1.0.1001 | internal |
+| 1.0.1002 | Übereinanderliegende Formeln und Vektorgrafiken fix |
+| 1.0.1003 | Vektorgrafiken füllen den Platz |
+| 1.0.1004 | MDM eine Mindestversion vorschreiben |
+| 1.0.1005 | Leistung |
+| 1.0.1006 | Leistung |
+| 1.0.1007 | Knöpfe werden mit Inhalt und Gestaltung der Seite dargestellt |
+| 1.0.1008 | Bilder mit dem Inhaltstyp `image/apng` werden standalone angezeigt. |
+| 1.0.1009 | MDM Inhaltstypen sperren. |
+| 1.0.1010 | Härtung |
+| 1.0.1011 | Alternativtext auch unter Metal. |
+| 1.0.1012 | Bedienungshilfen |
+| 1.0.1013 | Eingabeknöpfe werden mit der Gestaltung der Seite dargestellt. |
+| 1.0.1014 | CSS-Animationen |
+| 1.0.1015 | GIF, APNG und WebP sind animiert |
+| 1.0.1016 | Takt des Bildschirms |
+| 1.0.1017 | Favicon, MDM |
+| 1.0.1018 | Leistung |
+| 1.0.1019 | Rahmen zeigen auch Text, Bilder und SVG. |
+| 1.0.1020 | Freie Flächen animierter WebP-Bilder sind durchsichtig statt schwarz |
+| 1.0.1021 | Animiert SVG-Bilder als CSS-Hintergrund. |
+| 1.0.1022 | Very Private Tabs |
+| 1.0.1023 | EMCA nicht ganz so streng |
+| 1.0.1024 | Real 1000 accepted |
+| 1.0.1025 | `width: stretch` |
+| 1.0.1026 | Buttons mit `display: table-…` stehen einheitlich in der Zeile. |
+| 1.0.1027 | Canvas |
+| 1.0.1028 | Markdown: neuer Parser nach GFM; verschachtelte Listen und Zitate, Codeblöcke, Links mit Titel, Bilder, Tabellen mit Ausrichtung und Links ohne spitze Klammern werden richtig dargestellt. |
+| 1.0.1029 | Härtung |
+| 1.0.1030 | Markdown: Codeblöcke behalten das Zeilenende der letzten Zeile. |
+| 1.0.1031 | Härtung |
+| 1.0.1032 | Leistung |
+| 1.0.1033 | Seiten bleiben erhalten, wenn ein nachgeladenes Skript `document.write` aufruft. |
+| 1.0.1034 | `document.URL` |
+| 1.0.1035 | Funktion als Text übergeben |
+| 1.0.1036 | `width: stretch` mal wieder |
+| 1.0.1037 | Attribute haben `baseURI` |
+| 1.0.1038 | Leistung |
+| 1.0.1039 | Leistung |
+| 1.0.1040 | Leistung |
+| 1.0.1041 | Leistung |
+| 1.0.1042 | Zu lange Seiten bleiben sichtbar |
+| 1.0.1043 | internal |
+| 1.0.1044 | Content Security Policy 2 |
+| 1.0.1045 | Sicherheit |
+| 1.0.1046 | Sicherheit |
+| 1.0.1047 | Sicherheit |
+| 1.0.1048 | Sensoren |
+| 1.0.1049 | Sprachausgabe |
+| 1.0.1050 | Protokolle registrieren |
+| 1.0.1051 | `OffscreenCanvas`, `ImageBitmap` und `bitmaprenderer` |
+| 1.0.1052 | Web Audio |
+| 1.0.1053 | Sicherheit |
+| 1.0.1054 | Content Security Policy |
+| 1.0.1055 | Zu große Bilder |
+| 1.0.1056 | Leistung (fix) |
+| 1.0.1057 | internal |
+| 1.0.1058 | Spracherkennung |
+| 1.0.1059 | Videos laden stückweise nach |
+| 1.0.1060 | MDM |
+| 1.0.1061 | MDM |
+| 1.0.1062 | MDM |
+| 1.0.1063 | Kamera, Mikrofon und Aufzeichnung |
+| 1.0.1064 | Leistung |
+| 1.0.1065 | weitere Ein-Byte-Kodierungen |
+| 1.0.1066 | `getHTML` für Elemente und Schattenbäume |
+| 1.0.1067 | `CSS.supports`auch `container`, `zoom`, `math-style` und `text-size-adjust` |
+| 1.0.1068 | Am iPad wirkt `text-size-adjust` |
+| 1.0.1069 | Leistung |
+| 1.0.1070 | Leistung (fix) |
+| 1.0.1071 | Leistung |
+| 1.0.1072 | Markdown (GFM+) |
+| 1.0.1073 | WebAuthn mit Stick |
+| 1.0.1074 | JPEG XR fix |
+| 1.0.1075 | Leistung |
+| 1.0.1076 | Leistung |
+| 1.0.1077 | internal |
+| 1.0.1078 | Leistung |
+| 1.0.1079 | `AsyncFunction` und Generator-Konstruktoren |
+| 1.0.1080 | Scrollen |
+| 1.0.1081 | internal |
+| 1.0.1082 | `element.style` behält beim Ändern die Reihenfolge der Eigenschaften |
+| 1.0.1083 | Leistung |
+| 1.0.1084 | fix `EventTarget.prototype.addEventListener` |
+| 1.0.1085 | fix Generatorfunktionen |
+| 1.0.1086 | fix links |
+| --- | --- |
