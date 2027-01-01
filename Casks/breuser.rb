@@ -1,6 +1,6 @@
 cask "breuser" do
-  version "1.0.989"
-  sha256 "89fe25ca1c28bb0d84577c20881941a61993b52dbd3384bf253d2ac574c1c2e7"
+  version "1.0.1086"
+  sha256 "645fb7d4ff369b0f2c21f24f906942a77a6d974935a1c5d438000f4d2c2c92e6"
 
   url "https://github.com/bastie/Browser/releases/download/v#{version}/beBrEUser.dmg"
   name "BrEUser"
